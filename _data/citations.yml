@@ -1,20 +1,20 @@
 metadata:
-  last_updated: '2026-07-29'
+  last_updated: '2026-11-27'
 papers:
   ttpkyXEAAAAJ:9yKSN-GCB0IC:
     citations: 0
     title: A biologically inspired filter significance assessment method for model explanation
     year: '2025'
   ttpkyXEAAAAJ:W7OEmFMy1HYC:
-    citations: 0
-    title: 'Trade-off Functions for DP-SGD with Subsampling based on Random Shuffling: Tight Upper and Lower Bounds'
+    citations: 2
+    title: 'Trade-off Functions for DP-SGD with Subsampling based on Random Allocation: Tight Upper and Lower Bounds'
     year: '2026'
   ttpkyXEAAAAJ:WF5omc3nYNoC:
-    citations: 2
+    citations: 3
     title: Fundamental Limitations of Favorable Privacy-Utility Guarantees for DP-SGD
     year: '2026'
   ttpkyXEAAAAJ:Y0pCki6q_DkC:
-    citations: 0
+    citations: 2
     title: 'PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization'
     year: '2026'
   ttpkyXEAAAAJ:YsMSGLbcyi4C:
@@ -34,6 +34,6 @@ papers:
     title: 'TOSSS: a CVE-based Software Security Benchmark for Large Language Models'
     year: '2026'
   ttpkyXEAAAAJ:u5HHmVD_uO8C:
-    citations: 12
+    citations: 16
     title: 'Unveiling Cyber Threat Actors: A Hybrid Deep Learning Approach for Behavior-based Attribution'
     year: '2024'
