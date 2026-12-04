@@ -173,7 +173,7 @@ ol.bibliography {
   color: var(--accent);
 }
 
-/* Thumbnails open an enlarged first-page preview (see preview.js). */
+/* Thumbnails open an enlarged first-page preview (see site.js). */
 .thumb {
   display: block;
   padding: 0;
@@ -194,8 +194,10 @@ ol.bibliography {
   display: block;
   height: auto;
   aspect-ratio: 1000 / 1295;
-  object-fit: cover;
-  object-position: top;
+  /* One letter-page box for every thumbnail; other page shapes (LNCS, A4) show whole on their own white,
+     which the dark-mode filter dims together with the page. */
+  object-fit: contain;
+  background: var(--paper-white);
   filter: var(--thumb-filter);
 }
 
