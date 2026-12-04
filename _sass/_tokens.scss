@@ -1,9 +1,9 @@
 :root {
-  --surface: #eceef0;
-  --raised: #f6f7f8;
+  --surface: #f6f7f8;
+  --raised: #ffffff;
   --ink: #111315;
-  --muted: #596067;
-  --rule: #cdd2d7;
+  --muted: #4f565d;
+  --rule: #d8dce0;
   /* Borders of interactive controls: at least 3:1 against --surface and --raised in both themes (WCAG 1.4.11). */
   --control-line: color-mix(in srgb, var(--muted) 75%, var(--surface));
   --accent: #1d4b3b;
