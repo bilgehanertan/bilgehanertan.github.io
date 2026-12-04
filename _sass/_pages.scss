@@ -1,0 +1,304 @@
+.prose {
+  max-width: 64ch;
+  font-size: 19px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.prose p {
+  margin: 0 0 1.05em;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--muted-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+
+.prose h2 {
+  margin: 2.5rem 0 1rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 26px;
+}
+
+.prose pre,
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.75em;
+}
+
+.prose pre {
+  padding: 0.85rem 1.1rem;
+  overflow-x: auto;
+  background: var(--raised);
+  border-radius: 3px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--mono);
+  font-variation-settings: "wdth" 87.5;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Teaching list */
+.course-item {
+  margin-bottom: 2.75rem;
+}
+
+.course-item h3 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.course-item h3 a {
+  text-decoration: none;
+}
+
+.course-item h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+.course-meta {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.course-desc {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 16.5px;
+}
+
+/* Course page */
+.crumb {
+  margin: 4rem 0 0;
+}
+
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  color: var(--accent);
+}
+
+.crumb + .page-head {
+  margin-top: 1.25rem;
+}
+
+.course-head h1 {
+  font-size: 34px;
+  text-wrap: balance;
+}
+
+.facts {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.facts dt {
+  color: var(--ink);
+}
+.course .facts-col {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.course .prose {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.facts dd {
+  margin: 0 0 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.facts a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.facts a:hover {
+  text-decoration: underline;
+}
+
+/* CV */
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1rem 0 2rem;
+}
+
+.btn-strong {
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-strong:hover {
+  color: var(--surface);
+  background: color-mix(in srgb, var(--accent) 85%, var(--ink));
+}
+
+.btn-strong .arr,
+.btn-strong:hover .arr {
+  color: inherit;
+}
+
+.cv-frame {
+  display: block;
+  width: 100%;
+  height: min(82vh, 1100px);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--raised);
+}
+
+/* Repositories */
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.repo {
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  padding: 1rem 1.1rem;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.repo:hover {
+  border-color: var(--accent);
+}
+
+.repo-owner {
+  color: var(--muted);
+}
+
+.repo-name {
+  margin: 0.1rem 0 0.45rem;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.repo:hover .repo-name {
+  color: var(--accent);
+}
+
+.repo-desc {
+  flex: 1 1 auto;
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  color: var(--muted);
+}
+
+.repo[aria-busy="true"] .repo-meta {
+  opacity: 0.4;
+}
+
+.skel {
+  display: block;
+  height: 0.7rem;
+  margin: 0.35rem 0;
+  border-radius: 3px;
+  background: var(--rule);
+  animation: skel 1.4s ease-in-out infinite alternate;
+}
+
+.skel + .skel {
+  width: 55%;
+}
+
+@keyframes skel {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 1060px) {
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+    margin: 0 0 2rem;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .prose {
+    font-size: 17.5px;
+  }
+
+  .crumb {
+    margin-top: 2.5rem;
+  }
+
+  .course-head h1 {
+    font-size: 28px;
+  }
+
+  .course-item h3 {
+    font-size: 19px;
+  }
+
+  .cv-frame {
+    height: 70vh;
+  }
+}
