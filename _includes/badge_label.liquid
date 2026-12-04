@@ -1,0 +1,7 @@
+{%- assign short_year = include.entry.year | slice: 2, 2 -%}
+{%- assign straight_year = short_year | prepend: "'" -%}
+{%- assign curly_year = short_year | prepend: '’' -%}
+{{- include.entry.abbr -}}
+{%- unless include.entry.abbr contains include.entry.year or include.entry.abbr contains straight_year or include.entry.abbr contains curly_year %}
+  · {{ include.entry.year -}}
+{%- endunless -%}

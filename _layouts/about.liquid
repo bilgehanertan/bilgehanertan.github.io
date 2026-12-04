@@ -1,80 +1,83 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+{% comment %}
+  Bio links that cite a paper carry the bib key as a kramdown attribute,
+  e.g. [phrase](url){: data-paper="key"}. Each key gets a margin note and,
+  for narrow screens, an inline chip placed right after the phrase.
+{% endcomment %}
+{% assign paper_keys = '' | split: '' %}
+{% assign key_chunks = content | split: 'data-paper="' %}
+{% for chunk in key_chunks offset: 1 %}
+  {% assign paper_key = chunk | split: '"' | first %}
+  {% assign paper_keys = paper_keys | push: paper_key %}
+{% endfor %}
+
+{% assign bio = content %}
+{% for paper_key in paper_keys %}
+  {% capture chip %}{% bibliography --template bib_chip --group_by none --query @*[key={{ paper_key }}]* %}{% endcapture %}
+  {% assign chip = chip | strip_html | strip %}
+  {% assign marker = 'data-paper="' | append: paper_key | append: '"' %}
+  {% assign halves = bio | split: marker %}
+  {% assign tail = halves[1] %}
+  {% assign link_rest = tail | split: '</a>' | first %}
+  {% assign cut = link_rest.size | plus: 4 %}
+  {% assign after = tail | slice: cut, tail.size %}
+  {% assign punct = after | slice: 0 %}
+  {% if punct != '' and '.,;:' contains punct %}
+    {% assign after = after | slice: 1, tail.size %}
+  {% else %}
+    {% assign punct = '' %}
+  {% endif %}
+  {% capture chip_html %}{{ punct }}<a class="inote mono" href="#{{ paper_key }}" data-paper="{{ paper_key }}">{{ chip }}</a>{% endcapture %}
+  {% assign bio = halves[0] | append: marker | append: link_rest | append: '</a>' | append: chip_html | append: after %}
+{% endfor %}
+
+<div class="home" id="home">
+  <header class="who">
+    <h1>{% include name.liquid %}</h1>
+    {% if page.subtitle %}
+      <p class="role mono">{{ page.subtitle }}</p>
+    {% endif %}
   </header>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
-      20vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+  {% if page.profile.image %}
+    <figure class="portrait">
+      <img
+        src="{{ page.profile.image | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
+        alt="Portrait of {% include name.liquid %}"
+        width="1000"
+        height="1480"
+        fetchpriority="high"
+      >
+    </figure>
+  {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+  {% if page.social %}
+    {% include contacts.liquid %}
+  {% endif %}
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
+  <div class="bio">{{ bio }}</div>
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+  {% if paper_keys.size > 0 %}
+    <aside class="margin-notes" aria-label="Papers mentioned above">
+      {% for paper_key in paper_keys %}
+        {% bibliography --template bib_note --group_by none --query @*[key={{ paper_key }}]* %}
+      {% endfor %}
+    </aside>
+    <svg class="leaders" aria-hidden="true"></svg>
+  {% endif %}
 </div>
+
+{% if page.selected_papers %}
+  <section aria-labelledby="selected-head">
+    <div class="row section-head">
+      <h2 class="mono" id="selected-head">
+        selected papers<a href="{{ '/publications/' | relative_url }}">all {% bibliography_count %} →</a>
+      </h2>
+    </div>
+    {% bibliography --group_by none --query @*[selected=true]* %}
+  </section>
+{% endif %}
+
+<script defer src="{{ '/assets/js/notes.js' | relative_url | bust_file_cache }}"></script>
