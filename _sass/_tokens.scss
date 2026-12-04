@@ -6,7 +6,7 @@
   --rule: #d8dce0;
   /* Borders of interactive controls: at least 3:1 against --surface and --raised in both themes (WCAG 1.4.11). */
   --control-line: color-mix(in srgb, var(--muted) 75%, var(--surface));
-  --accent: #1d4b3b;
+  --accent: #7a2433;
   --tint: color-mix(in srgb, var(--accent) 9%, var(--raised));
   --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
   --muted-line: color-mix(in srgb, var(--muted) 50%, transparent);
@@ -30,7 +30,7 @@
   --ink: #e3e6e9;
   --muted: #8a939b;
   --rule: #262c31;
-  --accent: #93c2ac;
+  --accent: #e6a1ac;
   --tint: color-mix(in srgb, var(--accent) 12%, var(--raised));
   --thumb-filter: brightness(0.84) contrast(0.96);
 
