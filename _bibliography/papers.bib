@@ -1,34 +1,6 @@
 ---
 ---
 
-@article{ertan2026cai,
-  abbr         = {Preprint},
-  bibtex_show  = {true},
-  selected     = {true},
-  author       = {Murat Bilgehan Ertan and Xiaochen Zhu and {van Dijk}, Marten and Srinivas Devadas},
-  title        = {Certified Agentic Integrity: Bounding How Far Misbehaving Agents Can Steer an {LLM} Team},
-  journal      = {alphaXiv preprint},
-  year         = {2026},
-  abstract     = {In a team of large language model (LLM) agents, one misbehaving agent, whether hijacked, prompt-injected, misaligned or faulty, can steer the others through its messages to a wrong answer or a harmful action. Most defenses try to detect a misbehaving agent but prove no limit on its influence. We ask whether collaborating agents, each holding facts the others need, can still bound a misbehaving agent's influence. We define certified agentic integrity (CAI), a guarantee that bounds how far any k misbehaving agents can change the probability of anything the other agents see and do, and prove that no CAI certificate exists when one agent's messages always reach another agent directly. Our protocol, the CAI billboard, therefore routes agents' claims, such as answers or facts, through a trusted moderator that posts a claim on a billboard, read by every agent, only when the number of agents proposing it plus Gaussian noise clears a threshold. Facts that many agents propose thus post, while one agent's wrong claim almost never does. We prove an end-to-end certificate against any k colluding, adaptive misbehaving agents. We evaluate Qwen3.5-9B, Gemma-3-27B and DeepSeek-V4-Flash on MultiAgentDojo's teams of tool-calling agents and on ConcurrentQA and HiddenBench. We show that one misbehaving agent lowers the fraction of tasks that MultiAgentDojo's team completes from at least 0.673 to at most 0.062. Meanwhile, under the CAI billboard, the same misbehaving agent changes the fraction of tasks completed by at most 0.007. Hence our results show that one misbehaving agent can make a team without a certificate fail catastrophically, while the CAI billboard withstands it and still lets the agents collaborate.},
-  pdf          = {https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity},
-  preview      = {certified-agentic-integrity.png}
-}
-
-@article{ertan2026paczero,
-  abbr         = {NeurIPS'26},
-  bibtex_show  = {true},
-  selected     = {true},
-  author       = {Murat Bilgehan Ertan and Xiaochen Zhu and Phuong Ha Nguyen and {van Dijk}, Marten and Srinivas Devadas},
-  title        = {{PACZero}: {PAC}-Private Fine-Tuning of Language Models via Sign Quantization},
-  journal      = {Accepted at NeurIPS'26 (poster)},
-  volume       = {abs/2605.06505},
-  year         = {2026},
-  abstract     = {Differentially private (DP) zeroth-order (ZO) fine-tuning of large language models (LLMs) inherits DP's harsh utility-privacy trade-off. PAC Privacy, an instance-based notion, offers an alternative. It bounds the mutual information (MI) between the secret input and the output, and calibrates the noise to the stability of the output under the input distribution. We introduce PACZero, a family of ZO fine-tuning mechanisms under PAC Privacy. For stability, PACZero quantizes each update to a single bit, the sign of the ZO update aggregated over the secret subset of the training data. On many steps all candidate subsets agree on this sign, so the bit can be released at no cost in MI. On the remaining steps the bit passes through a noisy channel calibrated to a per-step MI budget. We study two channels, the standard additive Gaussian channel of PAC Privacy (PACZero-AGC) and a binary asymmetric channel with optimal bit flipping (PACZero-BAC), along with their zero-budget versions at MI → 0, PACZero-AGC₀ and PACZero-BAC₀. At zero MI, nothing released during training, including the fine-tuned model, carries any information about which secret subset was sampled, so no adversary inferring that subset can do better than its prior. In particular, the success rate of any membership inference attack (MIA) is bounded by 50% under a balanced prior. To our knowledge, this is the first such guarantee for LLM fine-tuning, and DP matches the MIA bound only at ε = δ = 0 and infinite noise. We evaluate on SST-2 and SQuAD with models from 1.3B to 8B parameters, under LoRA and full fine-tuning. Both channels retain high utility under tight MI budgets, and even PACZero-BAC₀, which guarantees zero MI, stays within 2 points of non-private ZO fine-tuning with the same number of steps. To our knowledge no DP method achieves usable utility matching this MIA-resistance level.},
-  arxiv        = {2605.06505},
-  google_scholar_id = {Y0pCki6q_DkC},
-  preview        = {paczero.png}
-}
-
 @inproceedings{ertan2026fundamental,
   abbr         = {ACM CCS},
   bibtex_show  = {true},
@@ -47,6 +19,34 @@
   award_url    = {https://www.cwi.nl/en/news/acm-ccs-distinguished-paper-award-for-research-on-privacy-in-ai/},
   google_scholar_id = {WF5omc3nYNoC},
   preview        = {fundamental-dpsgd.png}
+}
+
+@article{ertan2026paczero,
+  abbr         = {NeurIPS'26},
+  bibtex_show  = {true},
+  selected     = {true},
+  author       = {Murat Bilgehan Ertan and Xiaochen Zhu and Phuong Ha Nguyen and {van Dijk}, Marten and Srinivas Devadas},
+  title        = {{PACZero}: {PAC}-Private Fine-Tuning of Language Models via Sign Quantization},
+  journal      = {Accepted at NeurIPS'26 (poster)},
+  volume       = {abs/2605.06505},
+  year         = {2026},
+  abstract     = {Differentially private (DP) zeroth-order (ZO) fine-tuning of large language models (LLMs) inherits DP's harsh utility-privacy trade-off. PAC Privacy, an instance-based notion, offers an alternative. It bounds the mutual information (MI) between the secret input and the output, and calibrates the noise to the stability of the output under the input distribution. We introduce PACZero, a family of ZO fine-tuning mechanisms under PAC Privacy. For stability, PACZero quantizes each update to a single bit, the sign of the ZO update aggregated over the secret subset of the training data. On many steps all candidate subsets agree on this sign, so the bit can be released at no cost in MI. On the remaining steps the bit passes through a noisy channel calibrated to a per-step MI budget. We study two channels, the standard additive Gaussian channel of PAC Privacy (PACZero-AGC) and a binary asymmetric channel with optimal bit flipping (PACZero-BAC), along with their zero-budget versions at MI → 0, PACZero-AGC₀ and PACZero-BAC₀. At zero MI, nothing released during training, including the fine-tuned model, carries any information about which secret subset was sampled, so no adversary inferring that subset can do better than its prior. In particular, the success rate of any membership inference attack (MIA) is bounded by 50% under a balanced prior. To our knowledge, this is the first such guarantee for LLM fine-tuning, and DP matches the MIA bound only at ε = δ = 0 and infinite noise. We evaluate on SST-2 and SQuAD with models from 1.3B to 8B parameters, under LoRA and full fine-tuning. Both channels retain high utility under tight MI budgets, and even PACZero-BAC₀, which guarantees zero MI, stays within 2 points of non-private ZO fine-tuning with the same number of steps. To our knowledge no DP method achieves usable utility matching this MIA-resistance level.},
+  arxiv        = {2605.06505},
+  google_scholar_id = {Y0pCki6q_DkC},
+  preview        = {paczero.png}
+}
+
+@article{ertan2026cai,
+  abbr         = {Preprint},
+  bibtex_show  = {true},
+  selected     = {true},
+  author       = {Murat Bilgehan Ertan and Xiaochen Zhu and {van Dijk}, Marten and Srinivas Devadas},
+  title        = {Certified Agentic Integrity: Bounding How Far Misbehaving Agents Can Steer an {LLM} Team},
+  journal      = {alphaXiv preprint},
+  year         = {2026},
+  abstract     = {In a team of large language model (LLM) agents, one misbehaving agent, whether hijacked, prompt-injected, misaligned or faulty, can steer the others through its messages to a wrong answer or a harmful action. Most defenses try to detect a misbehaving agent but prove no limit on its influence. We ask whether collaborating agents, each holding facts the others need, can still bound a misbehaving agent's influence. We define certified agentic integrity (CAI), a guarantee that bounds how far any k misbehaving agents can change the probability of anything the other agents see and do, and prove that no CAI certificate exists when one agent's messages always reach another agent directly. Our protocol, the CAI billboard, therefore routes agents' claims, such as answers or facts, through a trusted moderator that posts a claim on a billboard, read by every agent, only when the number of agents proposing it plus Gaussian noise clears a threshold. Facts that many agents propose thus post, while one agent's wrong claim almost never does. We prove an end-to-end certificate against any k colluding, adaptive misbehaving agents. We evaluate Qwen3.5-9B, Gemma-3-27B and DeepSeek-V4-Flash on MultiAgentDojo's teams of tool-calling agents and on ConcurrentQA and HiddenBench. We show that one misbehaving agent lowers the fraction of tasks that MultiAgentDojo's team completes from at least 0.673 to at most 0.062. Meanwhile, under the CAI billboard, the same misbehaving agent changes the fraction of tasks completed by at most 0.007. Hence our results show that one misbehaving agent can make a team without a certificate fail catastrophically, while the CAI billboard withstands it and still lets the agents collaborate.},
+  pdf          = {https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity},
+  preview      = {certified-agentic-integrity.png}
 }
 
 @article{ertan2026closedform,
