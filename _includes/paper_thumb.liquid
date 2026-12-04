@@ -4,13 +4,21 @@
   {%- else -%}
     {%- assign thumb_src = include.entry.preview | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache -%}
   {%- endif -%}
-  <button
-    class="thumb"
-    type="button"
-    data-preview
-    aria-expanded="false"
-    aria-label="Enlarge the first page of {{ include.entry.title | strip_html | escape }}"
-  >
-    <img src="{{ thumb_src }}" alt="" width="1000" height="1295" loading="lazy" decoding="async">
-  </button>
+  {%- capture thumb_url -%}{% include paper_url.liquid entry=include.entry %}{%- endcapture -%}
+  {%- if thumb_url != '' -%}
+    <a class="thumb" href="{{ thumb_url }}" data-preview aria-label="{{ include.entry.title | strip_html | escape }}">
+      <img src="{{ thumb_src }}" alt="" width="1000" height="1295" loading="lazy" decoding="async">
+    </a>
+  {%- else -%}
+    <span class="thumb" tabindex="0" data-preview>
+      <img
+        src="{{ thumb_src }}"
+        alt="First page of {{ include.entry.title | strip_html | escape }}"
+        width="1000"
+        height="1295"
+        loading="lazy"
+        decoding="async"
+      >
+    </span>
+  {%- endif -%}
 {%- endif -%}

@@ -57,13 +57,15 @@
     }
   });
 
-  // Enlarged first-page preview for paper thumbnails: hover, keyboard focus, or tap.
+  // Enlarged first-page preview for paper thumbnails on hover or keyboard focus.
+  // A click follows the thumbnail's link; on touch, the first tap previews and the second follows it.
   const pop = document.getElementById("preview-pop");
   const popImg = pop.querySelector("img");
   const EDGE = 16;
+  const GAP = 20;
   const MAX_WIDTH = 480;
   let current = null;
-  let pinned = false;
+  let lastPointer = "mouse";
 
   const place = (thumb) => {
     const img = thumb.querySelector("img");
@@ -73,9 +75,8 @@
     const width = Math.min(MAX_WIDTH, vw - 2 * EDGE, (vh - 2 * EDGE) / ratio);
     const height = width * ratio;
     const box = thumb.getBoundingClientRect();
-    let left = box.left - width - 20;
-    if (left < EDGE) left = box.right + 20;
-    if (left + width > vw - EDGE) left = (vw - width) / 2;
+    // Open to the right of the thumbnail; where the window is too narrow, slide left only as far as needed.
+    const left = Math.max(EDGE, Math.min(box.right + GAP, vw - width - EDGE));
     const top = Math.min(Math.max(EDGE, box.top + box.height / 2 - height / 2), vh - height - EDGE);
     pop.style.width = width + "px";
     pop.style.left = left + "px";
@@ -83,30 +84,32 @@
   };
 
   const show = (thumb) => {
-    if (current && current !== thumb) current.setAttribute("aria-expanded", "false");
+    if (current && current !== thumb) delete current.dataset.open;
     const img = thumb.querySelector("img");
     popImg.src = img.currentSrc || img.src;
     place(thumb);
     pop.hidden = false;
-    thumb.setAttribute("aria-expanded", "true");
+    thumb.dataset.open = "";
     current = thumb;
   };
 
   const hide = () => {
     if (!current) return;
     pop.hidden = true;
-    current.setAttribute("aria-expanded", "false");
+    delete current.dataset.open;
     current = null;
-    pinned = false;
   };
 
+  document.addEventListener("pointerdown", (event) => {
+    lastPointer = event.pointerType;
+  });
   document.addEventListener("pointerover", (event) => {
     const thumb = event.target.closest("[data-preview]");
-    if (thumb && event.pointerType === "mouse" && !pinned) show(thumb);
+    if (thumb && event.pointerType === "mouse") show(thumb);
   });
   document.addEventListener("pointerout", (event) => {
     const thumb = event.target.closest("[data-preview]");
-    if (thumb && event.pointerType === "mouse" && !pinned && !thumb.contains(event.relatedTarget)) hide();
+    if (thumb && event.pointerType === "mouse" && !thumb.contains(event.relatedTarget)) hide();
   });
   document.addEventListener("focusin", (event) => {
     const thumb = event.target.closest("[data-preview]");
@@ -118,9 +121,10 @@
   document.addEventListener("click", (event) => {
     const thumb = event.target.closest("[data-preview]");
     if (!thumb) return hide();
-    if (thumb === current && pinned) return hide();
-    show(thumb);
-    pinned = true;
+    if (lastPointer === "touch" && current !== thumb) {
+      event.preventDefault();
+      show(thumb);
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") hide();

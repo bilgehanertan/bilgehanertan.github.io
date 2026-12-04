@@ -173,20 +173,20 @@ ol.bibliography {
   color: var(--accent);
 }
 
-/* Thumbnails open an enlarged first-page preview (see site.js). */
+/* Thumbnails link to the paper and open an enlarged first-page preview on hover (see site.js). */
 .thumb {
   display: block;
+  width: fit-content;
   padding: 0;
   border: 1px solid var(--rule);
   border-radius: 2px;
   background: var(--paper-white);
-  cursor: zoom-in;
   line-height: 0;
   transition: border-color 0.2s;
 }
 
 .thumb:hover,
-.thumb[aria-expanded="true"] {
+.thumb[data-open] {
   border-color: var(--accent);
 }
 

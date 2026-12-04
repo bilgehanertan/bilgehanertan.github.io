@@ -1,18 +1,6 @@
 ---
 ---
-{%- if entry.doi -%}
-  {%- assign main_url = entry.doi | prepend: 'https://doi.org/' -%}
-{%- elsif entry.arxiv -%}
-  {%- assign main_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
-{%- elsif entry.pdf contains '://' -%}
-  {%- assign main_url = entry.pdf -%}
-{%- elsif entry.pdf -%}
-  {%- assign main_url = entry.pdf | prepend: '/assets/pdf/' | relative_url -%}
-{%- elsif entry.html -%}
-  {%- assign main_url = entry.html -%}
-{%- elsif entry.website -%}
-  {%- assign main_url = entry.website -%}
-{%- endif -%}
+{%- capture main_url -%}{% include paper_url.liquid entry=entry %}{%- endcapture -%}
 
 {%- assign proceedings = 'inproceedings,incollection' | split: ',' -%}
 {%- assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' -%}
@@ -40,7 +28,7 @@
       <span class="badge mono">{{ entry.abbr }}</span>
     {%- endif %}
     <h3 class="paper-title">
-      {%- if main_url -%}
+      {%- if main_url != '' -%}
         <a href="{{ main_url }}">{{ entry.title }}</a>
       {%- else -%}
         {{- entry.title -}}
