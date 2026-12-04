@@ -1,0 +1,38 @@
+:root {
+  --surface: #f6f7f8;
+  --raised: #ffffff;
+  --ink: #111315;
+  --muted: #4f565d;
+  --rule: #d8dce0;
+  /* Borders of interactive controls: at least 3:1 against --surface and --raised in both themes (WCAG 1.4.11). */
+  --control-line: color-mix(in srgb, var(--muted) 75%, var(--surface));
+  --accent: #7a2433;
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--raised));
+  --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --muted-line: color-mix(in srgb, var(--muted) 50%, transparent);
+  --leader: color-mix(in srgb, var(--muted) 40%, var(--surface));
+  --paper-white: #fff;
+  --thumb-filter: none;
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --col: 41rem;
+  --margin: 15rem;
+  --gap: 3.5rem;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: #101315;
+  --raised: #171b1e;
+  --ink: #e3e6e9;
+  --muted: #8a939b;
+  --rule: #262c31;
+  --accent: #e6a1ac;
+  --tint: color-mix(in srgb, var(--accent) 12%, var(--raised));
+  --thumb-filter: brightness(0.84) contrast(0.96);
+
+  color-scheme: dark;
+}

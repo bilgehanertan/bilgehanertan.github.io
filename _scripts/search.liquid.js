@@ -88,7 +88,7 @@ ninja.data = [
             {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
           {%- endif -%}
           id: "{{ collection.label }}-{{ title | slugify }}",
-          title: '{{ title | escape | emojify | truncatewords: 13 }}',
+          title: '{{ title | escape | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
           {%- unless item.inline -%}
@@ -285,7 +285,7 @@ ninja.data = [
         {%- when "x_username" -%}
           {%- assign social_id = "social-x" -%}
           {%- assign social_title = "X" -%}
-          {%- capture social_url %}"https://twitter.com/{{ social[1] }}"{% endcapture -%}
+          {%- capture social_url %}"https://x.com/{{ social[1] }}"{% endcapture -%}
         {%- when "youtube_id" -%}
           {%- assign social_id = "social-youtube" -%}
           {%- assign social_title = "YouTube" -%}

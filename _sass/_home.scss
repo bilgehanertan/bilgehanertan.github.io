@@ -1,0 +1,341 @@
+/*
+  Desktop: the reading column carries name, role, contacts and bio; the right
+  margin carries the portrait, then the paper notes beside the phrases that
+  cite them.
+*/
+.home {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, var(--col)) var(--margin);
+  grid-template-areas:
+    "who portrait"
+    "contacts portrait"
+    "bio portrait"
+    "bio notes";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--gap);
+  margin-top: 3rem;
+}
+
+.who {
+  grid-area: who;
+  align-self: start;
+}
+
+.who h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.role a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.role a:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.portrait {
+  grid-area: portrait;
+  margin: 0;
+}
+
+.portrait img {
+  display: block;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 1000 / 1480;
+  border-radius: 3px;
+  filter: var(--thumb-filter);
+}
+
+.contacts {
+  grid-area: contacts;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.contacts .icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--accent);
+}
+
+.contacts a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+}
+
+.bio {
+  grid-area: bio;
+  margin-top: 2.25rem;
+  font-size: 22px;
+  line-height: 1.62;
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+.bio p {
+  margin: 0 0 1.05em;
+  hanging-punctuation: first;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bio a {
+  text-decoration: underline;
+  text-decoration-color: var(--muted-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    text-decoration-color 0.2s,
+    background-color 0.2s;
+}
+
+.bio a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.bio a[data-paper]:not(.inote) {
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+}
+
+.bio a[data-paper][data-lit]:not(.inote),
+.bio a[data-paper]:not(.inote):hover {
+  background: var(--tint);
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
+.bio .inote {
+  display: none;
+}
+
+.margin-notes {
+  grid-area: notes;
+  position: relative;
+  margin-top: 1.75rem;
+}
+
+.margin-notes ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.8rem;
+  color: var(--muted);
+}
+
+.note .thumb {
+  align-self: start;
+}
+
+.note .thumb img {
+  width: 44px;
+}
+
+.note-meta {
+  display: block;
+  color: var(--ink);
+}
+
+.note-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0.15rem 0 0.3rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.note-title:hover,
+.note[data-lit] .note-title {
+  color: var(--ink);
+}
+
+.note-award,
+.note-cites {
+  display: block;
+  text-decoration: none;
+}
+
+.note-award {
+  color: var(--accent);
+}
+
+.note-award:hover,
+.note-cites:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note[data-lit] .thumb {
+  border-color: var(--accent);
+}
+
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.leaders path {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 1;
+  transition: stroke 0.2s;
+}
+
+.leaders path[data-lit] {
+  stroke: var(--accent);
+}
+
+.section-head {
+  margin: 4.75rem 0 2.25rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+
+.section-head h2 a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 0.75rem;
+}
+
+.section-head h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1060px) {
+  .home {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "portrait who"
+      "contacts contacts"
+      "bio bio";
+    grid-template-rows: auto;
+    column-gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .portrait img {
+    width: 150px;
+  }
+
+  .contacts {
+    margin-top: 1.5rem;
+  }
+
+  .bio {
+    margin-top: 2rem;
+  }
+
+  .margin-notes,
+  .leaders {
+    display: none;
+  }
+
+  .bio .inote {
+    display: inline;
+    margin-left: 0.35em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--tint);
+    color: var(--accent);
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    vertical-align: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "portrait"
+      "who"
+      "contacts"
+      "bio";
+    margin-top: 2.5rem;
+  }
+
+  .portrait img {
+    width: 168px;
+  }
+
+  .who {
+    margin-top: 1.5rem;
+  }
+
+  .who h1 {
+    font-size: 30px;
+  }
+
+  .bio {
+    font-size: 19.5px;
+    line-height: 1.6;
+  }
+
+  .section-head {
+    margin-top: 4rem;
+  }
+}

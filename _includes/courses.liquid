@@ -1,37 +1,28 @@
-{% if site.teachings %}
-  <div class="courses">
-    {% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
-
-    {% for year_group in courses_by_year %}
-      <h2 class="year">{{ year_group.name }}</h2>
-      <div class="course-list">
-        {% assign year_courses = year_group.items | sort: 'term' %}
-        {% for course in year_courses %}
-          <div class="course-item">
-            <h3 class="course-title">
-              <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
-            </h3>
-
-            <div class="course-meta">
-              {% if course.term %}
-                <span class="course-term">{{ course.term }}</span>
-              {% endif %}
-
-              {% if course.instructor %}
-                <span class="course-instructor">{{ course.instructor }}</span>
-              {% endif %}
-            </div>
-
-            {% if course.description %}
-              <div class="course-description">
-                {{ course.description | markdownify }}
-              </div>
-            {% endif %}
-          </div>
-        {% endfor %}
-      </div>
+{% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
+{% for year_group in courses_by_year %}
+  <section aria-labelledby="t{{ year_group.name }}">
+    <div class="year-head">
+      <h2 id="t{{ year_group.name }}">{{ year_group.name }}</h2>
+    </div>
+    {% assign year_courses = year_group.items | sort: 'term' %}
+    {% for course in year_courses %}
+      <article class="course-item">
+        <h3>
+          <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
+        </h3>
+        <p class="course-meta mono">
+          {%- assign meta = '' | split: '' -%}
+          {%- if course.term %}{% assign meta = meta | push: course.term %}{% endif -%}
+          {%- if course.institution %}{% assign meta = meta | push: course.institution %}{% endif -%}
+          {%- if course.instructor %}{% assign meta = meta | push: course.instructor %}{% endif -%}
+          {{- meta | join: ' · ' -}}
+        </p>
+        {% if course.description %}
+          <p class="course-desc">{{ course.description }}</p>
+        {% endif %}
+      </article>
     {% endfor %}
-  </div>
+  </section>
 {% else %}
-  <p>No courses available yet.</p>
-{% endif %}
+  <p class="lede mono">No courses yet.</p>
+{% endfor %}

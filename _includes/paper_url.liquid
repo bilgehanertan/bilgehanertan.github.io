@@ -1,0 +1,13 @@
+{%- if include.entry.doi -%}
+  https://doi.org/{{ include.entry.doi }}
+{%- elsif include.entry.arxiv -%}
+  https://arxiv.org/abs/{{ include.entry.arxiv }}
+{%- elsif include.entry.pdf contains '://' -%}
+  {{ include.entry.pdf }}
+{%- elsif include.entry.pdf -%}
+  {{ include.entry.pdf | prepend: '/assets/pdf/' | relative_url }}
+{%- elsif include.entry.html -%}
+  {{ include.entry.html }}
+{%- elsif include.entry.website -%}
+  {{ include.entry.website }}
+{%- endif -%}

@@ -1,0 +1,17 @@
+---
+---
+<div class="note mono" data-paper="{{ entry.key }}">
+  {% include paper_thumb.liquid entry=entry %}
+  <div>
+    <span class="note-meta">{% include badge_label.liquid entry=entry %}</span>
+    <a class="note-title" href="#{{ entry.key }}">{{ entry.title }}</a>
+    {% if entry.award %}
+      {% if entry.award_url %}
+        <a class="note-award" href="{{ entry.award_url }}">{{ entry.award_name | default: entry.award }}</a>
+      {% else %}
+        <span class="note-award">{{ entry.award_name | default: entry.award }}</span>
+      {% endif %}
+    {% endif %}
+    {% include scholar_cites.liquid entry=entry class="note-cites" %}
+  </div>
+</div>
