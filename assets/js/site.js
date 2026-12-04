@@ -18,7 +18,8 @@
   const searchToggle = document.getElementById("search-toggle");
   if (searchToggle) {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) searchToggle.querySelector("kbd").textContent = "⌘K";
-    searchToggle.addEventListener("click", () => document.querySelector("ninja-keys").open());
+    // ninja-keys.min.js is a deferred module, so an early click can land before the element upgrades.
+    searchToggle.addEventListener("click", () => customElements.whenDefined("ninja-keys").then(() => document.querySelector("ninja-keys").open()));
   }
 
   // Paper drawers (abstract, BibTeX, award): one open per paper.
