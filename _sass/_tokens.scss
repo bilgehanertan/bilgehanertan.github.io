@@ -1,3 +1,8 @@
+// Layout widths are summed here, not with calc(): jekyll-minifier mangles var() arithmetic in production CSS.
+$col: 41rem;
+$margin: 15rem;
+$gap: 3.5rem;
+
 :root {
   --surface: #f6f7f8;
   --raised: #ffffff;
@@ -17,9 +22,10 @@
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --col: 41rem;
-  --margin: 15rem;
-  --gap: 3.5rem;
+  --col: #{$col};
+  --margin: #{$margin};
+  --gap: #{$gap};
+  --page: #{$col + $gap + $margin};
 
   color-scheme: light;
 }

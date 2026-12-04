@@ -60,7 +60,7 @@ button {
 }
 
 .frame {
-  width: min(100% - 3rem, calc(var(--col) + var(--gap) + var(--margin)));
+  width: min(100% - 3rem, var(--page));
   margin-inline: auto;
 }
 
