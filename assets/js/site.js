@@ -112,7 +112,7 @@
     if (thumb && thumb.matches(":focus-visible")) show(thumb);
   });
   document.addEventListener("focusout", (event) => {
-    if (event.target.closest("[data-preview]") && !pinned) hide();
+    if (event.target.closest("[data-preview]") === current) hide();
   });
   document.addEventListener("click", (event) => {
     const thumb = event.target.closest("[data-preview]");
