@@ -145,6 +145,8 @@ ninja-keys {
   --ninja-group-text-color: var(--muted);
   --ninja-placeholder-color: var(--muted);
   --ninja-modal-background: var(--raised);
+  /* The vendored base-styles.min.js paints .modal-content and .modal-body with this al-folio variable. */
+  --global-bg-color: var(--raised);
   --ninja-footer-background: var(--surface);
   --ninja-overflow-background: color-mix(in srgb, var(--surface) 70%, transparent);
   --ninja-backdrop-filter: none;
