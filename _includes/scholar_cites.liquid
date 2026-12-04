@@ -1,0 +1,17 @@
+{%- if include.entry.google_scholar_id and site.enable_publication_badges.google_scholar -%}
+  {%- assign scholar_user = site.data.socials.scholar_userid -%}
+  {%- assign scholar_key = scholar_user | append: ':' | append: include.entry.google_scholar_id -%}
+  {%- assign cite_count = site.data.citations.papers[scholar_key].citations | default: 0 -%}
+  <a
+    class="{{ include.class }}"
+    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ scholar_user }}&amp;citation_for_view={{ scholar_key }}"
+    title="Google Scholar citations"
+  >
+    {%- if include.bold -%}
+      <b>{{ cite_count }}</b>
+    {%- else -%}
+      {{- cite_count -}}
+    {%- endif %}
+    {% if cite_count == 1 %}citation{% else %}citations{% endif -%}
+  </a>
+{%- endif -%}

@@ -1,0 +1,16 @@
+{%- if include.entry.preview -%}
+  {%- if include.entry.preview contains '://' -%}
+    {%- assign thumb_src = include.entry.preview -%}
+  {%- else -%}
+    {%- assign thumb_src = include.entry.preview | prepend: '/assets/img/publication_preview/' | relative_url | bust_file_cache -%}
+  {%- endif -%}
+  <button
+    class="thumb"
+    type="button"
+    data-preview
+    aria-expanded="false"
+    aria-label="Enlarge the first page of {{ include.entry.title | strip_html | escape }}"
+  >
+    <img src="{{ thumb_src }}" alt="" width="1000" height="1295" loading="lazy" decoding="async">
+  </button>
+{%- endif -%}
