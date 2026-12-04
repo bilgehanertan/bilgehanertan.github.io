@@ -2,7 +2,7 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: Murat Bilgehan Ertan # site name for <title>, the feed and its autodiscovery link
 first_name: Murat Bilgehan
 middle_name:
 last_name: Ertan

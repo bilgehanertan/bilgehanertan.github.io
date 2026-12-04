@@ -1,7 +1,3 @@
-{%- if site.title == 'blank' -%}
-  {{- site.first_name -}}
-  {%- if site.middle_name %} {{ site.middle_name }}{% endif %}
-  {{ site.last_name -}}
-{%- else -%}
-  {{- site.title -}}
-{%- endif -%}
+{{- site.first_name -}}
+{%- if site.middle_name %} {{ site.middle_name }}{% endif %}
+{{ site.last_name -}}
