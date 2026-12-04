@@ -14,12 +14,16 @@ const filter = (raw) => {
   highlightSearchTerm({ search: term, selector: ITEMS });
 };
 
-// A hash that is not an element id (e.g. /publications/#privacy) pre-fills the filter.
+// A hash that is not an element id (e.g. /publications/#privacy) sets the filter;
+// an element id or an empty hash clears it, so the linked paper is visible.
 const fromHash = () => {
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (!hash || document.getElementById(hash)) return;
-  input.value = hash;
-  filter(hash);
+  const target = hash ? document.getElementById(hash) : null;
+  const term = hash && !target ? hash : "";
+  if (input.value === term) return;
+  input.value = term;
+  filter(term);
+  target?.scrollIntoView();
 };
 
 let timer;
