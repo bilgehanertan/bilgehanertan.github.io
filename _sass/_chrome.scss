@@ -46,7 +46,7 @@
 .pill {
   color: var(--muted);
   background: none;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-line);
   border-radius: 99px;
   padding: 1px 10px;
   cursor: pointer;
@@ -97,7 +97,7 @@
   line-height: 1.6;
   color: var(--ink);
   background: none;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-line);
   border-radius: 3px;
   padding: 2px 9px;
   text-decoration: none;
