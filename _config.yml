@@ -7,8 +7,8 @@ first_name: Murat Bilgehan
 middle_name:
 last_name: Ertan
 description: >
-  AI Safety and Privacy PhD student at CWI Amsterdam.
-keywords: security, privacy, machine-learning, differential-privacy, academic-website, privacy-preserving-machine-learning, DP-SGD, f-DP, PAC-privacy, membership-inference-attacks, adversarial-machine-learning, large-language-models, deep-learning, explainable-AI, machine-learning-security, data-anonymization, CWI, trustworthy-machine-learning, ai-safety
+  Murat Bilgehan Ertan, PhD student in AI safety and security at CWI Amsterdam, working on the safety of LLM post-training, multi-agent systems, and privacy in machine learning.
+keywords: Murat Bilgehan Ertan, AI safety, AI security, LLM safety, LLM post-training, data poisoning, certified defenses, agentic systems, multi-agent systems, differential privacy, DP-SGD, PAC privacy, membership inference, privacy-preserving machine learning, trustworthy machine learning, CWI Amsterdam, Vrije Universiteit Amsterdam
 lang: en
 icon: favicon.png # image in /assets/img/
 
@@ -31,9 +31,9 @@ bib_search: true
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://bilgehanertan.github.io/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
