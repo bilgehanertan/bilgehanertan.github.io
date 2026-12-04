@@ -50,9 +50,9 @@
 
     const more = event.target.closest("[data-more-authors]");
     if (more) {
-      more.nextElementSibling.hidden = false;
-      more.previousSibling.textContent = more.previousSibling.textContent.replace(/,\s*and\s*$/, "");
-      more.remove();
+      const toggle = more.parentElement;
+      toggle.nextElementSibling.hidden = false;
+      toggle.remove();
     }
   });
 

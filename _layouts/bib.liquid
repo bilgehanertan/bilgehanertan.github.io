@@ -53,7 +53,7 @@
       {%- if site.max_author_limit and author_count > site.max_author_limit -%}
         {%- assign author_limit = site.max_author_limit -%}
       {%- endif -%}
-      {%- for author in entry.author_array limit: author_limit -%}
+      {%- for author in entry.author_array -%}
         {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
         {%- assign last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
         {%- assign is_self = false -%}
@@ -68,8 +68,17 @@
             {%- break -%}
           {%- endif -%}
         {%- endfor -%}
+        {%- if forloop.index0 == author_limit -%}
+          {%- assign more_count = author_count | minus: author_limit -%}
+          <span
+            >, and
+            <button class="more-authors" type="button" data-more-authors>
+              {{- more_count }} more author{% if more_count > 1 %}s{% endif -%}
+            </button></span
+          ><span hidden>
+        {%- endif -%}
         {%- unless forloop.first -%}
-          {%- if forloop.last and author_limit == author_count -%}
+          {%- if forloop.last -%}
             {%- if author_count > 2 %}, and {% else %} and {% endif -%}
           {%- else -%}
             ,{{ ' ' }}
@@ -89,20 +98,8 @@
           {{ author.first }}
           {{ last_html }}
         {%- endif -%}
+        {%- if forloop.last and author_limit < author_count %}</span>{% endif -%}
       {%- endfor -%}
-      {%- assign more_count = author_count | minus: author_limit -%}
-      {%- if more_count > 0 -%}
-        {%- capture more_names -%}
-          {%- for author in entry.author_array offset: author_limit -%}
-            , {{ author.first }} {{ author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' }}
-          {%- endfor -%}
-        {%- endcapture -%}
-        , and
-        <button class="more-authors" type="button" data-more-authors>
-          {{- more_count }} more author{% if more_count > 1 %}s{% endif -%}
-        </button>
-        <span hidden>{{ more_names }}</span>
-      {%- endif -%}
     </p>
 
     {% if venue != '' or when != '' %}
