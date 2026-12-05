@@ -37,14 +37,14 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "teachings-course-instructor-ai-agents-in-practice-cwi-amsterdam",
-          title: 'Course Instructor - AI Agents in Practice @ CWI Amsterdam',
-          description: "Course on using AI agents in research and technical work, for 50+ researchers, students and professors at CWI",
+        },{id: "teachings-workshop-instructor-ai-agents-in-practice-cwi-amsterdam",
+          title: 'Workshop Instructor - AI Agents in Practice @ CWI Amsterdam',
+          description: "Workshop series on using AI agents in research and technical work, for 50+ researchers, students and professors at CWI",
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/ai-agents-cwi.html";
-            },},{id: "teachings-course-instructor-ai-agents-in-practice-nwo-i-edition",
-          title: 'Course Instructor - AI Agents in Practice, NWO-I Edition',
-          description: "One-day course on AI agents for 70+ researchers and students across the NWO-I institutes",
+            },},{id: "teachings-workshop-instructor-ai-agents-in-practice-nwo-i-edition",
+          title: 'Workshop Instructor - AI Agents in Practice, NWO-I Edition',
+          description: "One-day workshop on AI agents for 70+ researchers and students across the NWO-I institutes",
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/ai-agents-nwoi.html";
             },},{id: "teachings-guest-lecture-data-protection-technologies-course-university-of-amsterdam",
