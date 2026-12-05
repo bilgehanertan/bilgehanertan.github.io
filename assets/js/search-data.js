@@ -44,7 +44,7 @@ ninja.data = [{
               window.location.href = "/teachings/ai-agents-cwi.html";
             },},{id: "teachings-workshop-instructor-ai-agents-in-practice-nwo-i-edition",
           title: 'Workshop Instructor - AI Agents in Practice, NWO-I Edition',
-          description: "One-day workshop on AI agents for 70+ researchers and students across the NWO-I institutes",
+          description: "One-day workshop on AI agents for 70+ researchers and students across the NWO-I institutes (the ten national research institutes of the Dutch Research Council)",
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/ai-agents-nwoi.html";
             },},{id: "teachings-guest-lecture-data-protection-technologies-course-university-of-amsterdam",
