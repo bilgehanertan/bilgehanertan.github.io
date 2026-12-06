@@ -3,15 +3,15 @@
 # (see _pages/repositories.md), so ANY owner/repo across ANY
 # organization works — just list them as "owner/repo".
 github_repos:
-  - bilgehanertan/agentic-cai
-  - tosunlab/hisar
   - huggingface/huggingface_hub
   - huggingface/lighteval
-  - bogertaNET/Unveiling-CTAs
-  - kiraz-ai/sage-sps-mia
-  - bilgehanertan/dpsgd-fundamental-limitations
-  - bilgehanertan/paczero-bac
   - bilgehanertan/bilgehanertan.github.io
+  - bilgehanertan/agentic-cai
+  - tosunlab/hisar
+  - bilgehanertan/paczero-bac
+  - bilgehanertan/dpsgd-fundamental-limitations
+  - kiraz-ai/sage-sps-mia
+  - bogertaNET/Unveiling-CTAs
 
 # Max lines of description shown on a card before it is clamped.
 repo_description_lines_max: 2
