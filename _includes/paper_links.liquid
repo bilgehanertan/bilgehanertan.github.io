@@ -1,0 +1,46 @@
+{%- assign entry = include.entry -%}
+{% if entry.doi -%}
+  <a class="btn" href="https://doi.org/{{ entry.doi }}">DOI <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% if entry.arxiv -%}
+  <a class="btn" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% if entry.hal -%}
+  <a class="btn" href="https://hal.science/{{ entry.hal }}">HAL <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% assign file_kinds = 'pdf,html,supp,poster,slides' | split: ',' %}
+{% for kind in file_kinds %}
+  {% assign target = entry[kind] %}
+  {% if target %}
+    {% unless target contains '://' %}
+      {% if kind == 'html' %}
+        {% assign target = target | prepend: '/assets/html/' | relative_url %}
+      {% else %}
+        {% assign target = target | prepend: '/assets/pdf/' | relative_url %}
+      {% endif %}
+    {% endunless %}
+    <a class="btn" href="{{ target }}">
+      {%- case kind -%}
+        {%- when 'pdf' -%}
+          PDF
+        {%- when 'html' -%}
+          HTML
+        {%- else -%}
+          {{- kind | capitalize -}}
+      {%- endcase %}
+      <span class="arr" aria-hidden="true">↗</span></a
+    >
+  {% endif %}
+{% endfor %}
+{% if entry.video -%}
+  <a class="btn" href="{{ entry.video }}">Video <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% if entry.blog -%}
+  <a class="btn" href="{{ entry.blog }}">Blog <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% if entry.code -%}
+  <a class="btn" href="{{ entry.code }}">Code <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}
+{% if entry.website -%}
+  <a class="btn" href="{{ entry.website }}">Website <span class="arr" aria-hidden="true">↗</span></a>
+{%- endif %}

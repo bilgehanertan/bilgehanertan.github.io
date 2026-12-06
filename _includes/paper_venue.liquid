@@ -1,0 +1,25 @@
+{%- assign entry = include.entry -%}
+{%- assign proceedings = 'inproceedings,incollection' | split: ',' -%}
+{%- assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' -%}
+{%- if entry.type == 'article' -%}
+  {%- assign venue = entry.journal -%}
+{%- elsif proceedings contains entry.type -%}
+  {%- assign venue = entry.booktitle | prepend: 'In ' -%}
+{%- elsif thesis contains entry.type -%}
+  {%- assign venue = entry.school -%}
+{%- elsif entry.type == 'misc' and entry.publisher -%}
+  {%- assign venue = entry.publisher | append: ' preprint' -%}
+{%- else -%}
+  {%- assign venue = '' -%}
+{%- endif -%}
+{%- if entry.location -%}
+  {%- assign venue = venue | append: ', ' | append: entry.location -%}
+{%- endif -%}
+{%- if entry.additional_info -%}
+  {%- assign extra = entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- assign venue = venue | append: extra -%}
+{%- endif -%}
+{%- assign when = entry.month | capitalize | append: ' ' | append: entry.year | strip -%}
+{{- venue -}}
+{%- if venue != '' and when != '' %}, {% endif -%}
+{{- when -}}

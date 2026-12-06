@@ -1,28 +1,7 @@
 ---
 ---
 {%- capture main_url -%}{% include paper_url.liquid entry=entry %}{%- endcapture -%}
-
-{%- assign proceedings = 'inproceedings,incollection' | split: ',' -%}
-{%- assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' -%}
-{%- if entry.type == 'article' -%}
-  {%- assign venue = entry.journal -%}
-{%- elsif proceedings contains entry.type -%}
-  {%- assign venue = entry.booktitle | prepend: 'In ' -%}
-{%- elsif thesis contains entry.type -%}
-  {%- assign venue = entry.school -%}
-{%- elsif entry.type == 'misc' and entry.publisher -%}
-  {%- assign venue = entry.publisher | append: ' preprint' -%}
-{%- else -%}
-  {%- assign venue = '' -%}
-{%- endif -%}
-{%- if entry.location -%}
-  {%- assign venue = venue | append: ', ' | append: entry.location -%}
-{%- endif -%}
-{%- if entry.additional_info -%}
-  {%- assign extra = entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
-  {%- assign venue = venue | append: extra -%}
-{%- endif -%}
-{%- assign when = entry.month | capitalize | append: ' ' | append: entry.year | strip -%}
+{%- capture venue_line -%}{% include paper_venue.liquid entry=entry %}{%- endcapture -%}
 
 <article class="paper" id="{{ entry.key }}" data-paper="{{ entry.key }}">
   <div class="paper-main">
@@ -38,66 +17,11 @@
     </h3>
 
     <p class="authors">
-      {%- assign author_count = entry.author_array | size -%}
-      {%- assign author_limit = author_count -%}
-      {%- if site.max_author_limit and author_count > site.max_author_limit -%}
-        {%- assign author_limit = site.max_author_limit -%}
-      {%- endif -%}
-      {%- for author in entry.author_array -%}
-        {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
-        {%- assign last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        {%- assign is_self = false -%}
-        {%- if site.scholar.last_name contains last_name and site.scholar.first_name contains author.first -%}
-          {%- assign is_self = true -%}
-        {%- endif -%}
-        {%- assign coauthor_url = null -%}
-        {%- assign coauthor_key = last_name | downcase | remove_accents -%}
-        {%- for coauthor in site.data.coauthors[coauthor_key] -%}
-          {%- if coauthor.firstname contains author.first -%}
-            {%- assign coauthor_url = coauthor.url -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- if forloop.index0 == author_limit -%}
-          {%- assign more_count = author_count | minus: author_limit -%}
-          <span
-            >, and
-            <button class="more-authors" type="button" data-more-authors>
-              {{- more_count }} more author{% if more_count > 1 %}s{% endif -%}
-            </button></span
-          ><span hidden>
-        {%- endif -%}
-        {%- unless forloop.first -%}
-          {%- if forloop.last -%}
-            {%- if author_count > 2 %}, and {% else %} and {% endif -%}
-          {%- else -%}
-            ,{{ ' ' }}
-          {%- endif -%}
-        {%- endunless -%}
-        {%- if is_self -%}
-          <span class="me">
-            {{- author.first }}
-            {{ last_html -}}
-          </span>
-        {%- elsif coauthor_url -%}
-          <a href="{{ coauthor_url }}">
-            {{- author.first }}
-            {{ last_html -}}
-          </a>
-        {%- else -%}
-          {{ author.first }}
-          {{ last_html }}
-        {%- endif -%}
-        {%- if forloop.last and author_limit < author_count %}</span>{% endif -%}
-      {%- endfor -%}
+      {%- include paper_authors.liquid entry=entry limit=site.max_author_limit -%}
     </p>
 
-    {% if venue != '' or when != '' %}
-      <p class="venue">
-        {{- venue -}}
-        {%- if venue != '' and when != '' %}, {% endif -%}
-        {{- when -}}
-      </p>
+    {% if venue_line != '' %}
+      <p class="venue">{{ venue_line }}</p>
     {% endif %}
     {% if entry.note %}
       <p class="venue">{{ entry.note }}</p>
@@ -112,51 +36,7 @@
     {% endif %}
 
     <div class="acts">
-      {% if entry.doi -%}
-        <a class="btn" href="https://doi.org/{{ entry.doi }}">DOI <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% if entry.arxiv -%}
-        <a class="btn" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% if entry.hal -%}
-        <a class="btn" href="https://hal.science/{{ entry.hal }}">HAL <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% assign file_kinds = 'pdf,html,supp,poster,slides' | split: ',' %}
-      {% for kind in file_kinds %}
-        {% assign target = entry[kind] %}
-        {% if target %}
-          {% unless target contains '://' %}
-            {% if kind == 'html' %}
-              {% assign target = target | prepend: '/assets/html/' | relative_url %}
-            {% else %}
-              {% assign target = target | prepend: '/assets/pdf/' | relative_url %}
-            {% endif %}
-          {% endunless %}
-          <a class="btn" href="{{ target }}">
-            {%- case kind -%}
-              {%- when 'pdf' -%}
-                PDF
-              {%- when 'html' -%}
-                HTML
-              {%- else -%}
-                {{- kind | capitalize -}}
-            {%- endcase %}
-            <span class="arr" aria-hidden="true">↗</span></a
-          >
-        {% endif %}
-      {% endfor %}
-      {% if entry.video -%}
-        <a class="btn" href="{{ entry.video }}">Video <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% if entry.blog -%}
-        <a class="btn" href="{{ entry.blog }}">Blog <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% if entry.code -%}
-        <a class="btn" href="{{ entry.code }}">Code <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
-      {% if entry.website -%}
-        <a class="btn" href="{{ entry.website }}">Website <span class="arr" aria-hidden="true">↗</span></a>
-      {%- endif %}
+      {% include paper_links.liquid entry=entry %}
       {% if entry.abstract %}
         <button class="btn" type="button" data-drawer aria-expanded="false" aria-controls="{{ entry.key }}-abstract">
           Abstract <span class="arr" aria-hidden="true">+</span>

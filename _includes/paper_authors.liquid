@@ -1,0 +1,52 @@
+{%- assign author_count = include.entry.author_array | size -%}
+{%- assign author_limit = author_count -%}
+{%- if include.limit and author_count > include.limit -%}
+  {%- assign author_limit = include.limit -%}
+{%- endif -%}
+{%- for author in include.entry.author_array -%}
+  {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+  {%- assign last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+  {%- assign is_self = false -%}
+  {%- if site.scholar.last_name contains last_name and site.scholar.first_name contains author.first -%}
+    {%- assign is_self = true -%}
+  {%- endif -%}
+  {%- assign coauthor_url = null -%}
+  {%- assign coauthor_key = last_name | downcase | remove_accents -%}
+  {%- for coauthor in site.data.coauthors[coauthor_key] -%}
+    {%- if coauthor.firstname contains author.first -%}
+      {%- assign coauthor_url = coauthor.url -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if forloop.index0 == author_limit -%}
+    {%- assign more_count = author_count | minus: author_limit -%}
+    <span
+      >, and
+      <button class="more-authors" type="button" data-more-authors>
+        {{- more_count }} more author{% if more_count > 1 %}s{% endif -%}
+      </button></span
+    ><span hidden>
+  {%- endif -%}
+  {%- unless forloop.first -%}
+    {%- if forloop.last -%}
+      {%- if author_count > 2 %}, and {% else %} and {% endif -%}
+    {%- else -%}
+      ,{{ ' ' }}
+    {%- endif -%}
+  {%- endunless -%}
+  {%- if is_self -%}
+    <span class="me">
+      {{- author.first }}
+      {{ last_html -}}
+    </span>
+  {%- elsif coauthor_url -%}
+    <a href="{{ coauthor_url }}">
+      {{- author.first }}
+      {{ last_html -}}
+    </a>
+  {%- else -%}
+    {{ author.first }}
+    {{ last_html }}
+  {%- endif -%}
+  {%- if forloop.last and author_limit < author_count %}</span>{% endif -%}
+{%- endfor -%}
