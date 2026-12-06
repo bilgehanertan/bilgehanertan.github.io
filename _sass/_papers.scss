@@ -357,8 +357,10 @@ ol.bibliography {
   font-size: 26px;
 }
 
+/* Room above the text for the Copy button, which would cover the first line on narrow screens. */
 .paper-page-body .drawer-bib {
   margin: 0;
+  padding-top: 2.75rem;
 }
 
 @media (max-width: 1060px) {
