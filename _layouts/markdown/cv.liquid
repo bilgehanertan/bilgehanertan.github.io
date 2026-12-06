@@ -1,0 +1,6 @@
+{%- capture name %}{% include name.liquid %}{% endcapture -%}
+# CV
+
+The curriculum vitae of {{ name | normalize_whitespace }} is a PDF: {{ site.data.socials.cv_pdf | absolute_url }}
+
+Web page: {{ page.html_url | absolute_url }}

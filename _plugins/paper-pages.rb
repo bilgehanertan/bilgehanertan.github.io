@@ -23,7 +23,8 @@ module Jekyll
         page.data.merge!(
           'layout' => 'paper',
           'title' => fields['title'],
-          'entry' => fields
+          'entry' => fields,
+          'markdown_twin' => 'markdown/paper'
         )
         site.pages << page
       end

@@ -1,0 +1,16 @@
+{%- capture name %}{% include name.liquid %}{% endcapture -%}
+{%- assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' -%}
+# Teaching
+
+{{ page.source.description }} Courses, lectures and workshops taught by {{ name | normalize_whitespace }}, newest first.
+{% for year_group in courses_by_year %}
+## {{ year_group.name }}
+{% assign year_courses = year_group.items | sort: 'term' %}
+{%- for course in year_courses %}
+  {%- assign year = course.year | append: '' -%}
+  {%- assign when = course.term -%}
+  {%- unless when contains year %}{% assign when = when | append: ' ' | append: year %}{% endunless %}
+- [{{ course.title }}]({{ course.markdown_url | absolute_url }}): {{ when }}, {{ course.institution }}. {{ course.description }}
+{%- endfor %}
+{% endfor %}
+Web page: {{ page.html_url | absolute_url }}

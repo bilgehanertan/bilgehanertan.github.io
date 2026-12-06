@@ -1,0 +1,72 @@
+{%- assign entry = page.source.entry -%}
+{%- capture venue_line -%}{% include paper_venue.liquid entry=entry %}{%- endcapture -%}
+{%- capture authors -%}{% include markdown/authors.liquid entry=entry %}{%- endcapture -%}
+{%- capture cites -%}{% include scholar_cites.liquid entry=entry %}{%- endcapture -%}
+# {{ entry.title }}
+
+- Authors: {{ authors }}
+- Venue: {{ venue_line | strip_html | normalize_whitespace }}
+{%- if entry.abbr %}
+- Venue badge: {{ entry.abbr }}
+{%- endif %}
+- Year: {{ entry.year }}
+{%- if entry.award %}
+- Award: {{ entry.award }}{% if entry.award_url %} ([announcement]({{ entry.award_url }})){% endif %}
+{%- endif %}
+{%- if cites != '' %}
+- Google Scholar: {{ cites | strip_html | normalize_whitespace }}
+{%- endif %}
+{%- if entry.doi %}
+- DOI: [{{ entry.doi }}](https://doi.org/{{ entry.doi }})
+{%- endif %}
+{%- if entry.arxiv %}
+- arXiv: [{{ entry.arxiv }}](https://arxiv.org/abs/{{ entry.arxiv }})
+{%- endif %}
+{%- if entry.hal %}
+- HAL: [{{ entry.hal }}](https://hal.science/{{ entry.hal }})
+{%- endif %}
+{%- assign file_kinds = 'pdf,html,supp,poster,slides' | split: ',' -%}
+{%- for kind in file_kinds -%}
+  {%- assign target = entry[kind] -%}
+  {%- if target -%}
+    {%- unless target contains '://' -%}
+      {%- if kind == 'html' -%}
+        {%- assign target = target | prepend: '/assets/html/' | absolute_url -%}
+      {%- else -%}
+        {%- assign target = target | prepend: '/assets/pdf/' | absolute_url -%}
+      {%- endif -%}
+    {%- endunless %}
+- {{ kind | upcase | replace: 'SUPP', 'Supplement' | replace: 'POSTER', 'Poster' | replace: 'SLIDES', 'Slides' }}: {{ target }}
+  {%- endif -%}
+{%- endfor %}
+{%- if entry.code %}
+- Code: {{ entry.code }}
+{%- endif %}
+{%- if entry.website %}
+- Website: {{ entry.website }}
+{%- endif %}
+{%- if entry.video %}
+- Video: {{ entry.video }}
+{%- endif %}
+{%- if entry.blog %}
+- Blog post: {{ entry.blog }}
+{%- endif %}
+- Web page: {{ page.html_url | absolute_url }}
+{%- if entry.summary %}
+
+## Summary
+
+{{ entry.summary }}
+{%- endif %}
+{%- if entry.abstract %}
+
+## Abstract
+
+{{ entry.abstract }}
+{%- endif %}
+
+## BibTeX
+
+```bibtex
+{{ entry.bibtex | hideCustomBibtex | strip }}
+```

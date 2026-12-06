@@ -1,0 +1,5 @@
+{%- assign entry = include.paper.entry -%}
+{%- capture venue_line -%}{% include paper_venue.liquid entry=entry %}{%- endcapture -%}
+{%- capture authors -%}{% include markdown/authors.liquid entry=entry %}{%- endcapture -%}
+- [{{ entry.title }}]({{ include.paper.markdown_url | absolute_url }}): {{ authors }}. {{ venue_line | strip_html | normalize_whitespace }}.
+{%- if entry.award %} {{ entry.award }}{% endif -%}

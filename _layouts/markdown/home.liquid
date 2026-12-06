@@ -1,0 +1,30 @@
+{%- capture name %}{% include name.liquid %}{% endcapture -%}
+{%- assign papers = site.pages | where_exp: 'p', 'p.entry' -%}
+{%- comment -%}Kramdown attribute lists such as {: data-paper="key"} are HTML-only.{%- endcomment -%}
+{%- assign bio = page.body | regex_replace: '\{:[^}]*\}', '' | strip -%}
+# {{ name | normalize_whitespace }}
+
+{{ page.source.subtitle | strip_html | normalize_whitespace }}
+
+{{ bio }}
+{%- if page.source.now %}
+
+## Now
+{% for item in page.source.now %}
+- {{ item }}
+{%- endfor %}
+{%- endif %}
+
+## Contact and profiles
+{% include markdown/profiles.liquid %}
+
+## Selected papers
+{% for paper in papers -%}
+  {%- if paper.entry.selected == 'true' %}
+{% include markdown/paper_item.liquid paper=paper %}
+  {%- endif -%}
+{% endfor %}
+
+All {{ papers.size }} papers: {{ '/publications/index.md' | absolute_url }}
+
+Web page: {{ page.html_url | absolute_url }}

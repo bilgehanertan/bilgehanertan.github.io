@@ -1,0 +1,15 @@
+{%- capture name %}{% include name.liquid %}{% endcapture -%}
+{%- assign papers = site.pages | where_exp: 'p', 'p.entry' -%}
+{%- assign years = papers | map: 'entry' | map: 'year' | uniq | sort | reverse -%}
+# Publications
+
+{{ page.source.description }} All {{ papers.size }} papers by {{ name | normalize_whitespace }}. Each link leads to a markdown page with the paper's authors, venue, links, abstract and BibTeX.
+{% for year in years %}
+## {{ year }}
+{% for paper in papers -%}
+  {%- if paper.entry.year == year %}
+{% include markdown/paper_item.liquid paper=paper %}
+  {%- endif -%}
+{% endfor %}
+{% endfor %}
+Web page: {{ page.html_url | absolute_url }}
