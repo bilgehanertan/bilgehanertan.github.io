@@ -10,7 +10,7 @@ github_repos:
   - bogertaNET/Unveiling-CTAs
   - kiraz-ai/sage-sps-mia
   - bilgehanertan/dpsgd-fundamental-limitations
-  - bilgehanertan/paczero
+  - bilgehanertan/paczero-bac
 
 # Max lines of description shown on a card before it is clamped.
 repo_description_lines_max: 2
