@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- assign entry = page.entry -%}
+{%- capture venue_line -%}{% include paper_venue.liquid entry=entry %}{%- endcapture -%}
+
+<article class="paper-page" data-paper="{{ entry.key }}">
+  <p class="crumb mono"><a href="{{ '/publications/' | relative_url }}">← publications</a></p>
+
+  <header class="paper-head">
+    {% if entry.abbr -%}
+      <span class="badge mono">{{ entry.abbr }}</span>
+    {%- endif %}
+    <h1>{{ entry.title }}</h1>
+    <p class="authors">{% include paper_authors.liquid entry=entry %}</p>
+    {% if venue_line != '' %}
+      <p class="venue">{{ venue_line }}</p>
+    {% endif %}
+    {% if entry.note %}
+      <p class="venue">{{ entry.note }}</p>
+    {% endif %}
+    {% if entry.award %}
+      <p class="award">
+        {% if entry.award_url -%}
+          <a href="{{ entry.award_url }}">{{ entry.award_name | default: entry.award }}</a>
+        {%- else -%}
+          {{ entry.award_name | default: entry.award }}
+        {%- endif %}
+      </p>
+    {% endif %}
+    <div class="acts">{% include paper_links.liquid entry=entry %}</div>
+  </header>
+
+  <aside class="paper-page-side mono">
+    {% include paper_thumb.liquid entry=entry %}
+    {% include scholar_cites.liquid entry=entry class="cites" bold=true %}
+  </aside>
+
+  <div class="paper-page-body">
+    {% if entry.summary %}
+      <section class="prose" aria-labelledby="summary-head">
+        <h2 id="summary-head">Summary</h2>
+        <p>{{ entry.summary }}</p>
+      </section>
+    {% endif %}
+    {% if entry.abstract %}
+      <section class="prose" aria-labelledby="abstract-head">
+        <h2 id="abstract-head">Abstract</h2>
+        <p>{{ entry.abstract }}</p>
+      </section>
+    {% endif %}
+    <section aria-labelledby="bibtex-head">
+      <h2 id="bibtex-head">BibTeX</h2>
+      <div class="drawer drawer-bib">
+        <pre class="mono"><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
+        <button class="btn" type="button" data-copy>Copy</button>
+      </div>
+    </section>
+  </div>
+</article>

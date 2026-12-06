@@ -170,6 +170,10 @@ scholar:
   group_by: year
   group_order: descending
 
+  # One page per paper at /publications/<key>/, built by _plugins/paper-pages.rb.
+  details_dir: publications
+  details_permalink: /:details_dir/:key/
+
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
@@ -203,6 +207,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    summary,
     video,
     website,
   ]

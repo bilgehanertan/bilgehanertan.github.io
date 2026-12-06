@@ -53,6 +53,9 @@
           <span class="arr" aria-hidden="true">+</span>
         </button>
       {% endif %}
+      <a class="btn btn-quiet" href="{{ details }}" aria-label="Details for {{ entry.title | strip_html | escape }}">
+        Details <span class="arr" aria-hidden="true">→</span>
+      </a>
     </div>
 
     {% if entry.abstract %}
