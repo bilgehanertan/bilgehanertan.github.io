@@ -17,6 +17,7 @@
   award_name   = {🏆 Distinguished Paper Award},
   award        = {Distinguished Paper Award at ACM CCS 2026.},
   award_url    = {https://www.cwi.nl/en/news/acm-ccs-distinguished-paper-award-for-research-on-privacy-in-ai/},
+  code         = {https://github.com/bilgehanertan/dpsgd-fundamental-limitations},
   google_scholar_id = {WF5omc3nYNoC},
   preview        = {fundamental-dpsgd.png}
 }
@@ -32,6 +33,7 @@
   year         = {2026},
   abstract     = {Differentially private (DP) zeroth-order (ZO) fine-tuning of large language models (LLMs) inherits DP's harsh utility-privacy trade-off. PAC Privacy, an instance-based notion, offers an alternative. It bounds the mutual information (MI) between the secret input and the output, and calibrates the noise to the stability of the output under the input distribution. We introduce PACZero, a family of ZO fine-tuning mechanisms under PAC Privacy. For stability, PACZero quantizes each update to a single bit, the sign of the ZO update aggregated over the secret subset of the training data. On many steps all candidate subsets agree on this sign, so the bit can be released at no cost in MI. On the remaining steps the bit passes through a noisy channel calibrated to a per-step MI budget. We study two channels, the standard additive Gaussian channel of PAC Privacy (PACZero-AGC) and a binary asymmetric channel with optimal bit flipping (PACZero-BAC), along with their zero-budget versions at MI → 0, PACZero-AGC₀ and PACZero-BAC₀. At zero MI, nothing released during training, including the fine-tuned model, carries any information about which secret subset was sampled, so no adversary inferring that subset can do better than its prior. In particular, the success rate of any membership inference attack (MIA) is bounded by 50% under a balanced prior. To our knowledge, this is the first such guarantee for LLM fine-tuning, and DP matches the MIA bound only at ε = δ = 0 and infinite noise. We evaluate on SST-2 and SQuAD with models from 1.3B to 8B parameters, under LoRA and full fine-tuning. Both channels retain high utility under tight MI budgets, and even PACZero-BAC₀, which guarantees zero MI, stays within 2 points of non-private ZO fine-tuning with the same number of steps. To our knowledge no DP method achieves usable utility matching this MIA-resistance level.},
   arxiv        = {2605.06505},
+  code         = {https://github.com/bilgehanertan/paczero-bac},
   google_scholar_id = {Y0pCki6q_DkC},
   preview        = {paczero.png}
 }
@@ -48,6 +50,7 @@
   url          = {https://www.alphaxiv.org/abs/2612.certified-agentic-integrity},
   abstract     = {In a team of large language model (LLM) agents, one misbehaving agent, whether hijacked, prompt-injected, misaligned or faulty, can steer the others through its messages to a wrong answer or a harmful action. Most defenses try to detect a misbehaving agent but prove no limit on its influence. We ask whether collaborating agents, each holding facts the others need, can still bound a misbehaving agent's influence. We define certified agentic integrity (CAI), a guarantee that bounds how far any k misbehaving agents can change the probability of anything the other agents see and do, and prove that no CAI certificate exists when one agent's messages always reach another agent directly. Our protocol, the CAI billboard, therefore routes agents' claims, such as answers or facts, through a trusted moderator that posts a claim on a billboard, read by every agent, only when the number of agents proposing it plus Gaussian noise clears a threshold. Facts that many agents propose thus post, while one agent's wrong claim almost never does. We prove an end-to-end certificate against any k colluding, adaptive misbehaving agents. We evaluate Qwen3.5-9B, Gemma-3-27B and DeepSeek-V4-Flash on MultiAgentDojo's teams of tool-calling agents and on ConcurrentQA and HiddenBench. We show that one misbehaving agent lowers the fraction of tasks that MultiAgentDojo's team completes from at least 0.673 to at most 0.062. Meanwhile, under the CAI billboard, the same misbehaving agent changes the fraction of tasks completed by at most 0.007. Hence our results show that one misbehaving agent can make a team without a certificate fail catastrophically, while the CAI billboard withstands it and still lets the agents collaborate.},
   pdf          = {https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity},
+  code         = {https://github.com/bilgehanertan/agentic-cai},
   preview      = {certified-agentic-integrity.png}
 }
 
@@ -106,6 +109,7 @@
   year         = {2026},
   abstract     = {As large language models (LLMs) are trained on increasingly opaque corpora, membership inference attacks (MIAs) have been proposed to audit whether copyrighted texts were used during training, despite growing concerns about their reliability under realistic conditions. We ask whether MIAs can serve as admissible evidence in adversarial copyright disputes where an accused model developer may obfuscate training data while preserving semantic content, and formalize this setting through a judge-prosecutor-accused communication protocol. To test robustness under this protocol, we introduce SAGE (Structure-Aware SAE-Guided Extraction), a paraphrasing framework guided by Sparse Autoencoders (SAEs) that rewrites training data to alter lexical structure while preserving semantic content and downstream utility. Our experiments show that state-of-the-art MIAs degrade when models are fine-tuned on SAGE-generated paraphrases, indicating that their signals are not robust to semantics-preserving transformations. While some leakage remains in certain fine-tuning regimes, these results suggest that MIAs are brittle in adversarial settings and insufficient, on their own, as a standalone mechanism for copyright auditing of LLMs.},
   arxiv        = {2601.12937},
+  code         = {https://github.com/kiraz-ai/sage-sps-mia},
   google_scholar_id = {qjMakFHDy7sC},
   preview        = {evidentiary-limits.png}
 }
@@ -169,6 +173,7 @@
   address      = {New York, NY, USA},
   doi          = {10.1145/3676284},
   abstract     = {In this article, we leverage natural language processing and machine learning algorithms to profile threat actors based on their behavioral signatures to establish identification for soft attribution. Our unique dataset comprises various actors and the commands they have executed, with a significant proportion using the Cobalt Strike framework in August 2020–October 2022. We implemented a hybrid deep learning structure combining transformers and convolutional neural networks to benefit global and local contextual information within the sequence of commands, which provides a detailed view of the behavioral patterns of threat actors. We evaluated our hybrid architecture against pre-trained transformer-based models such as BERT, RoBERTa, SecureBERT, and DarkBERT with our high-count, medium-count, and low-count datasets. Hybrid architecture has achieved F1-score of 95.11% and an accuracy score of 95.13% on the high-count dataset, F1-score of 93.60% and accuracy score of 93.77% on the medium-count dataset, and F1-score of 88.95% and accuracy score of 89.25% on the low-count dataset. Our approach has the potential to substantially reduce the workload of incident response experts who are processing the collected cybersecurity data to identify patterns.},
+  code         = {https://github.com/bogertaNET/Unveiling-CTAs},
   google_scholar_id = {u5HHmVD_uO8C},
   preview        = {unveiling-cyber.png}
 }
