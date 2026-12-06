@@ -10,6 +10,8 @@
   {%- assign venue = entry.booktitle | prepend: 'In ' -%}
 {%- elsif thesis contains entry.type -%}
   {%- assign venue = entry.school -%}
+{%- elsif entry.type == 'misc' and entry.publisher -%}
+  {%- assign venue = entry.publisher | append: ' preprint' -%}
 {%- else -%}
   {%- assign venue = '' -%}
 {%- endif -%}
