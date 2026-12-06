@@ -19,24 +19,23 @@
   award_url    = {https://www.cwi.nl/en/news/acm-ccs-distinguished-paper-award-for-research-on-privacy-in-ai/},
   code         = {https://github.com/bilgehanertan/dpsgd-fundamental-limitations},
   google_scholar_id = {WF5omc3nYNoC},
-  tldr         = {Proves that shuffled DP-SGD cannot give both strong worst-case privacy and high utility: meaningful privacy forces a noise multiplier of at least 1/sqrt(2 ln M) for M updates, which degrades accuracy at realistic training sizes.},
+  tldr         = {Proves that single-epoch shuffled DP-SGD (and, up to constants, Poisson-subsampled DP-SGD) cannot give both strong worst-case privacy and high utility: with M updates, any noise multiplier below 1/sqrt(2 ln M) leaves a large privacy separation, and experiments show that noise at this floor significantly degrades accuracy in realistic training settings.},
   preview        = {fundamental-dpsgd.png}
 }
 
-@article{ertan2026paczero,
+@inproceedings{ertan2026paczero,
   abbr         = {NeurIPS'26},
   bibtex_show  = {true},
   selected     = {true},
   author       = {Murat Bilgehan Ertan and Xiaochen Zhu and Phuong Ha Nguyen and {van Dijk}, Marten and Srinivas Devadas},
   title        = {{PACZero}: {PAC}-Private Fine-Tuning of Language Models via Sign Quantization},
-  journal      = {Accepted at NeurIPS'26 (poster)},
-  volume       = {abs/2605.06505},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS 2026)},
   year         = {2026},
   abstract     = {Differentially private (DP) zeroth-order (ZO) fine-tuning of large language models (LLMs) inherits DP's harsh utility-privacy trade-off. PAC Privacy, an instance-based notion, offers an alternative. It bounds the mutual information (MI) between the secret input and the output, and calibrates the noise to the stability of the output under the input distribution. We introduce PACZero, a family of ZO fine-tuning mechanisms under PAC Privacy. For stability, PACZero quantizes each update to a single bit, the sign of the ZO update aggregated over the secret subset of the training data. On many steps all candidate subsets agree on this sign, so the bit can be released at no cost in MI. On the remaining steps the bit passes through a noisy channel calibrated to a per-step MI budget. We study two channels, the standard additive Gaussian channel of PAC Privacy (PACZero-AGC) and a binary asymmetric channel with optimal bit flipping (PACZero-BAC), along with their zero-budget versions at MI → 0, PACZero-AGC₀ and PACZero-BAC₀. At zero MI, nothing released during training, including the fine-tuned model, carries any information about which secret subset was sampled, so no adversary inferring that subset can do better than its prior. In particular, the success rate of any membership inference attack (MIA) is bounded by 50% under a balanced prior. To our knowledge, this is the first such guarantee for LLM fine-tuning, and DP matches the MIA bound only at ε = δ = 0 and infinite noise. We evaluate on SST-2 and SQuAD with models from 1.3B to 8B parameters, under LoRA and full fine-tuning. Both channels retain high utility under tight MI budgets, and even PACZero-BAC₀, which guarantees zero MI, stays within 2 points of non-private ZO fine-tuning with the same number of steps. To our knowledge no DP method achieves usable utility matching this MIA-resistance level.},
   arxiv        = {2605.06505},
   code         = {https://github.com/bilgehanertan/paczero-bac},
   google_scholar_id = {Y0pCki6q_DkC},
-  tldr         = {Introduces PACZero, zeroth-order fine-tuning of LLMs under PAC Privacy that releases one sign bit per step; its zero-mutual-information variant caps every membership inference attack at 50% while staying within 2 points of non-private fine-tuning on models from 1.3B to 8B parameters.},
+  tldr         = {Introduces PACZero, zeroth-order fine-tuning of LLMs under PAC Privacy that releases one sign bit per step; its zero-mutual-information variant PACZero-BAC₀ bounds the success of any membership inference attack at 50% (balanced prior) while staying within 2 points of non-private zeroth-order fine-tuning in all sixteen settings, on models from 1.3B to 8B parameters.},
   preview        = {paczero.png}
 }
 
@@ -53,7 +52,7 @@
   abstract     = {In a team of large language model (LLM) agents, one misbehaving agent, whether hijacked, prompt-injected, misaligned or faulty, can steer the others through its messages to a wrong answer or a harmful action. Most defenses try to detect a misbehaving agent but prove no limit on its influence. We ask whether collaborating agents, each holding facts the others need, can still bound a misbehaving agent's influence. We define certified agentic integrity (CAI), a guarantee that bounds how far any k misbehaving agents can change the probability of anything the other agents see and do, and prove that no CAI certificate exists when one agent's messages always reach another agent directly. Our protocol, the CAI billboard, therefore routes agents' claims, such as answers or facts, through a trusted moderator that posts a claim on a billboard, read by every agent, only when the number of agents proposing it plus Gaussian noise clears a threshold. Facts that many agents propose thus post, while one agent's wrong claim almost never does. We prove an end-to-end certificate against any k colluding, adaptive misbehaving agents. We evaluate Qwen3.5-9B, Gemma-3-27B and DeepSeek-V4-Flash on MultiAgentDojo's teams of tool-calling agents and on ConcurrentQA and HiddenBench. We show that one misbehaving agent lowers the fraction of tasks that MultiAgentDojo's team completes from at least 0.673 to at most 0.062. Meanwhile, under the CAI billboard, the same misbehaving agent changes the fraction of tasks completed by at most 0.007. Hence our results show that one misbehaving agent can make a team without a certificate fail catastrophically, while the CAI billboard withstands it and still lets the agents collaborate.},
   pdf          = {https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity},
   code         = {https://github.com/bilgehanertan/agentic-cai},
-  tldr         = {Defines certified agentic integrity (CAI), a guarantee on how far k misbehaving agents can steer a team of LLM agents, proves that no such certificate exists when agents message each other directly, and gives the CAI billboard protocol, under which one misbehaving agent changes task completion on MultiAgentDojo by at most 0.007 (without it, completion drops from at least 0.673 to at most 0.062).},
+  tldr         = {Defines certified agentic integrity (CAI), a guarantee on how far k misbehaving agents can steer a team of LLM agents, proves that no such certificate exists when one agent's messages always reach another directly, and gives the CAI billboard protocol; on MultiAgentDojo, one misbehaving agent cuts an undefended team's task completion from at least 0.673 to at most 0.062, while under the CAI billboard it changes completion by at most 0.007.},
   preview      = {certified-agentic-integrity.png}
 }
 
@@ -70,8 +69,9 @@
   year         = {2026},
   publisher    = {IEEE},
   doi          = {10.1109/MSEC.2026.3668435},
+  abstract     = {Evasion attacks have been studied for over a decade, yet canonical demonstrations remain largely academic. These examples are intellectually compelling but have made it easy to dismiss evasion as a curiosity with little operational consequence.},
   google_scholar_id = {YsMSGLbcyi4C},
-  tldr         = {IEEE Security and Privacy magazine article on why evasion attacks against machine learning models matter, beyond the familiar stop-sign examples.},
+  tldr         = {IEEE Security & Privacy magazine article arguing that evasion attacks on machine learning models matter more than their canonical, largely academic demonstrations such as stop-sign examples suggest, and should not be dismissed as a curiosity with little operational consequence.},
   preview        = {beyond-stop-signs.png}
 }
 
@@ -86,7 +86,7 @@
   year         = {2026},
   abstract     = {DP-SGD protects training data by adding Gaussian noise to clipped gradients. The amount of noise is usually chosen by running a numerical privacy accountant inside a search. We study DP-SGD with random allocation, where each epoch uses every record once, at a randomly chosen step. For this setting we give a one-line formula that bounds the accuracy of every membership inference attack (MIA) on the trained model. With M steps per epoch, E epochs and noise multiplier sigma, and with membership and non-membership equally likely a priori, the attack accuracy is at most 1/2 + (1/4) sqrt((1 + (exp(1/sigma^2) - 1)/M)^E - 1). The formula comes from the chi-square divergence between a Gaussian distribution and a Gaussian mixture that dominates random allocation. It is interpretable and gives sigma in about a microsecond. Where applicable, our formula needs at most about half the noise of the state-of-the-art closed-form bound. To measure how close the bound is, we also derive an exact expression for the attack accuracy of these two distributions and evaluate it numerically. Calibrating to this exact expression requires 13.0% to 20.2% less noise than the formula in our main experiments, and since it is exact, no accountant that knows only M, E and sigma can certify a smaller sigma. In training, the resulting sigma outperforms the formula and matches a published accountant in test accuracy. It is found in seconds and certified in minutes, whereas every search we ran with that accountant took longer or returned at least 0.62% more noise. We show that MIAs on the trained models stay below the bound.},
   arxiv        = {2610.09651},
-  tldr         = {Gives a one-line closed-form bound on the accuracy of any membership inference attack against DP-SGD with random allocation, so the noise multiplier can be chosen in about a microsecond, with at most about half the noise of the previous closed-form bound.},
+  tldr         = {Gives a one-line closed-form bound on the accuracy of any membership inference attack against DP-SGD with random allocation, so the noise multiplier can be computed in about a microsecond; where the previous closed-form bound applies, it needs at most about half its noise.},
   preview        = {closedform.png}
 }
 
@@ -98,10 +98,10 @@
   journal      = {CoRR},
   volume       = {abs/2605.06259},
   year         = {2026},
-  abstract     = {Within the f-DP framework, we derive a tight analysis of the trade-off function for Differentially Private Stochastic Gradient Descent (DP-SGD) with subsampling based on random allocation, in which each sample is independently assigned to exactly one of M minibatches per epoch, each minibatch corresponding to one of the M SGD rounds within a single epoch. Our analysis holds under an explicit validity condition, whose hypotheses together force sigma >= sqrt(3/ln M), where sigma is the DP noise multiplier. Unlike f-DP analyses for Poisson subsampling, which yield non-closed implicit formulas that can be machine computed but are non-transparent, random allocation admits a tight analysis yielding transparent and interpretable closed-form bounds. For a single epoch, our concrete bounds, derived via the Berry-Esseen theorem, are tight up to constant factors. We demonstrate worked parameter settings for a single epoch (E=1) with a corresponding trade-off function >= 1 - a - delta, that is, only delta below the ideal random guessing diagonal 1 - a. For delta = 1/100 and sigma = 1, roughly M ~ 1.14 x 10^6 rounds and N ~ 1.14 x 10^7 training samples suffice to achieve meaningful differential privacy. This is in contrast to recent negative results for the regime sigma <= 1/sqrt(2 ln M) for which no significant DP guarantee can exist.},
+  abstract     = {Within the f-DP framework, we derive a tight analysis of the trade-off function for Differentially Private Stochastic Gradient Descent (DP-SGD) with subsampling based on random allocation in which each sample is independently assigned to exactly one of M minibatches per epoch, each minibatch corresponding to one of the M SGD rounds within a single epoch. Our analysis holds under an explicit validity condition, whose hypotheses together force sigma >= sqrt(3/ln M), where sigma is the DP noise multiplier. Unlike f-DP analyses for Poisson subsampling, which yield non-closed implicit formulas that can be machine computed but are non-transparent, random allocation admits a tight analysis yielding transparent and interpretable closed-form bounds. For a single epoch, our concrete bounds, derived via the Berry-Esseen theorem, are tight up to constant factors. We demonstrate worked parameter settings for a single epoch (E=1) with a corresponding trade-off function >= 1 - a - delta, that is, only delta below the ideal random guessing diagonal 1 - a. For delta = 1/100 and sigma = 1, roughly M ≈ 1.14 x 10^6 rounds and N ≈ 1.14 x 10^7 training samples suffice to achieve meaningful differential privacy. This is in contrast to recent negative results for the regime sigma <= 1/sqrt(2 ln M) for which no significant DP guarantee can exist.},
   arxiv        = {2605.06259},
   google_scholar_id = {W7OEmFMy1HYC},
-  tldr         = {Derives tight, closed-form f-DP trade-off bounds for DP-SGD with random-allocation subsampling; for example, noise multiplier 1 with about 1.14 million rounds and 11.4 million training samples already gives meaningful privacy in one epoch (delta = 1/100).},
+  tldr         = {Derives closed-form f-DP trade-off bounds for DP-SGD with random-allocation subsampling that are tight up to constant factors in one epoch; for example, with noise multiplier 1, about 1.14 million rounds keep the trade-off curve within delta = 1/100 of random guessing, and about 11.4 million training samples keep the per-round noise small.},
   preview        = {tradeoff-dpsgd.png}
 }
 
@@ -117,7 +117,7 @@
   arxiv        = {2601.12937},
   code         = {https://github.com/kiraz-ai/sage-sps-mia},
   google_scholar_id = {qjMakFHDy7sC},
-  tldr         = {Shows that membership inference attacks are not reliable evidence in LLM copyright disputes: SAGE, a sparse-autoencoder-guided paraphrasing method, keeps meaning and utility while making state-of-the-art attacks fail.},
+  tldr         = {Shows that membership inference attacks are not reliable stand-alone evidence in LLM copyright disputes: fine-tuning on paraphrases from SAGE, a sparse-autoencoder-guided method that keeps meaning and downstream utility, substantially degrades state-of-the-art attacks, though some signal remains under full fine-tuning.},
   preview        = {evidentiary-limits.png}
 }
 
@@ -133,13 +133,14 @@
   abstract     = {With their increasing capabilities, Large Language Models (LLMs) are now used across many industries. They have become useful tools for software engineers and support a wide range of development tasks. As LLMs are increasingly used in software development workflows, a critical question arises: are LLMs good at software security? At the same time, organizations worldwide invest heavily in cybersecurity to reduce exposure to disruptive attacks. The integration of LLMs into software engineering workflows may introduce new vulnerabilities and weaken existing security efforts. We introduce TOSSS (Two-Option Secure Snippet Selection), a benchmark that measures the ability of LLMs to choose between secure and vulnerable code snippets. Existing security benchmarks for LLMs cover only a limited range of vulnerabilities. In contrast, TOSSS relies on the CVE database and provides an extensible framework that can integrate newly disclosed vulnerabilities over time. Our benchmark gives each model a security score between 0 and 1 based on its behavior; a score of 1 indicates that the model always selects the secure snippet, while a score of 0 indicates that it always selects the vulnerable one. We evaluate 14 widely used open-source and closed-source models on C/C++ and Java code and observe scores ranging from 0.48 to 0.89. LLM providers already publish many benchmark scores for their models, and TOSSS could become a complementary security-focused score to include in these reports.},
   arxiv        = {2603.10969},
   doi          = {10.1145/3806007.3810968},
+  code         = {https://github.com/MarcT0K/TOSSS-LLM-Benchmark},
   google_scholar_id = {roLk4NBRz8UC},
   tldr         = {Introduces TOSSS, a benchmark built from real CVEs that tests whether LLMs choose the secure rather than the vulnerable version of a code snippet.},
   preview        = {tosss.png}
 }
 
 @article{ertan2025beyond,
-  abbr         = {Master's Thesis},
+  abbr         = {Preprint},
   bibtex_show  = {true},
   author       = {Murat Bilgehan Ertan and Ronak Sahu and Phuong Ha Nguyen and Kaleel Mahmood and {van Dijk}, Marten},
   title        = {Beyond Anonymization: Object Scrubbing for Privacy-Preserving 2D and 3D Vision Tasks},
@@ -149,7 +150,7 @@
   abstract     = {We introduce ROAR (Robust Object Removal and Re-annotation), a scalable framework for privacy-preserving dataset obfuscation that eliminates sensitive objects instead of modifying them. Our method integrates instance segmentation with generative inpainting to remove identifiable entities while preserving scene integrity. Extensive evaluations on 2D COCO-based object detection show that ROAR achieves 87.5% of the baseline detection average precision (AP), whereas image dropping achieves only 74.2% of the baseline AP, highlighting the advantage of scrubbing in preserving dataset utility. The degradation is even more severe for small objects due to occlusion and loss of fine-grained details. Furthermore, in NeRF-based 3D reconstruction, our method incurs a PSNR loss of at most 1.66 dB while maintaining SSIM and improving LPIPS, demonstrating superior perceptual quality. Our findings establish object removal as an effective privacy framework, achieving strong privacy guarantees with minimal performance trade-offs. The results highlight key challenges in generative inpainting, occlusion-robust segmentation, and task-specific scrubbing, setting the foundation for future advancements in privacy-preserving vision systems.},
   arxiv        = {2504.16557},
   google_scholar_id = {d1gkVwhDpl0C},
-  tldr         = {Introduces ROAR, which removes sensitive objects from images with instance segmentation and generative inpainting, keeping 87.5% of baseline detection AP versus 74.2% when sensitive images are dropped (MSc thesis).},
+  tldr         = {Introduces ROAR, which removes sensitive objects from images with instance segmentation and generative inpainting, keeping 87.5% of baseline detection AP on COCO versus 74.2% when images containing sensitive objects are dropped; the paper builds on his MSc thesis at Vrije Universiteit Amsterdam.},
   preview        = {beyond-anonymization.png}
 }
 
@@ -159,6 +160,8 @@
   author       = {B{\"o}ge, Emirhan and Gunindi, Yasemin and Ertan, Murat Bilgehan and Aptoula, Erchan and Alp, Nihan and Ozkan, Huseyin},
   title        = {A Biologically Inspired Filter Significance Assessment Method for Model Explanation},
   booktitle    = {Explainable Artificial Intelligence},
+  series       = {Communications in Computer and Information Science},
+  volume       = {2577},
   editor       = {Guidotti, Riccardo and Schmid, Ute and Longo, Luca},
   publisher    = {Springer Nature Switzerland},
   address      = {Cham},
@@ -167,8 +170,9 @@
   year         = {2025},
   abstract     = {The interpretability of deep learning models remains a significant challenge, particularly in convolutional neural networks (CNNs) where understanding the contributions of individual filters is crucial for explainability. In this work, we propose a biologically inspired filter significance assessment method based on Steady-State Visually Evoked Potentials (SSVEPs), a well-established neuroscience principle. Our approach leverages frequency tagging techniques to quantify the importance of convolutional filters by analyzing their frequency-locked responses to periodic contrast modulations in input images. By blending SSVEP-based filter selection into Class Activation Mapping (CAM) frameworks such as Grad-CAM, Grad-CAM++, EigenCAM, and LayerCAM, we enhance model interpretability while reducing attribution noise. Experimental evaluations on ImageNet using VGG-16, ResNet-50, and ResNeXt-50 demonstrate that SSVEP-enhanced CAM methods improve spatial focus in visual explanations, yielding higher energy concentration while maintaining competitive localization accuracy. These findings suggest that our biologically inspired approach offers a robust mechanism for identifying key filters in CNNs, paving the way for more interpretable and transparent deep learning models.},
   doi          = {10.1007/978-3-032-08324-1_19},
+  code         = {https://github.com/emirhanboge/SSVEP-CAM-Enhancement},
   google_scholar_id = {9yKSN-GCB0IC},
-  tldr         = {Proposes a method for explaining convolutional networks that scores filter importance with steady-state visually evoked potentials from neuroscience, reducing attribution noise when combined with CAM methods such as Grad-CAM.},
+  tldr         = {Restricts CAM explanations (Grad-CAM, Grad-CAM++, EigenCAM, LayerCAM) to the convolutional filters with the strongest SSVEP-style frequency-tagged responses, giving more concentrated heatmaps on ImageNet with VGG-16, ResNet-50 and ResNeXt-50 while keeping localization accuracy comparable.},
   preview        = {biologically-inspired.png}
 }
 
@@ -178,13 +182,17 @@
   author       = {B\"{o}ge, Emirhan and Ertan, Murat Bilgehan and Alptekin, Halit and \c{C}etin, Or\c{c}un},
   title        = {Unveiling Cyber Threat Actors: A Hybrid Deep Learning Approach for Behavior-based Attribution},
   journal      = {Digital Threats: Research and Practice},
-  year         = {2024},
+  volume       = {6},
+  number       = {1},
+  articleno    = {2},
+  pages        = {1--20},
+  year         = {2025},
   publisher    = {Association for Computing Machinery},
   address      = {New York, NY, USA},
   doi          = {10.1145/3676284},
   abstract     = {In this article, we leverage natural language processing and machine learning algorithms to profile threat actors based on their behavioral signatures to establish identification for soft attribution. Our unique dataset comprises various actors and the commands they have executed, with a significant proportion using the Cobalt Strike framework in August 2020–October 2022. We implemented a hybrid deep learning structure combining transformers and convolutional neural networks to benefit global and local contextual information within the sequence of commands, which provides a detailed view of the behavioral patterns of threat actors. We evaluated our hybrid architecture against pre-trained transformer-based models such as BERT, RoBERTa, SecureBERT, and DarkBERT with our high-count, medium-count, and low-count datasets. Hybrid architecture has achieved F1-score of 95.11% and an accuracy score of 95.13% on the high-count dataset, F1-score of 93.60% and accuracy score of 93.77% on the medium-count dataset, and F1-score of 88.95% and accuracy score of 89.25% on the low-count dataset. Our approach has the potential to substantially reduce the workload of incident response experts who are processing the collected cybersecurity data to identify patterns.},
   code         = {https://github.com/bogertaNET/Unveiling-CTAs},
   google_scholar_id = {u5HHmVD_uO8C},
-  tldr         = {Attributes cyber threat actors from the commands they execute with a hybrid transformer and CNN model, reaching an F1-score of 95.11% on the largest dataset.},
+  tldr         = {Attributes cyber threat actors from the commands they execute with a hybrid transformer and CNN model that outperforms fine-tuned BERT, RoBERTa, SecureBERT and DarkBERT, reaching a test F1-score of 95.11% on the 4 actors with the most data and 88.95% across all 34 actors.},
   preview        = {unveiling-cyber.png}
 }
