@@ -1,0 +1,15 @@
+# Education, experience and honours, for /llms.txt. Keep in step with the CV (assets/pdf/cv.pdf).
+education:
+  - PhD in AI safety and security, CWI and Vrije Universiteit Amsterdam (May 2025 – Apr 2029, expected), advised by Prof. Marten van Dijk
+  - MSc in Computer Security, Vrije Universiteit Amsterdam (2023–2025), cum laude, GPA 9.1/10 and thesis grade 10/10, completed in 1.5 years
+  - BSc in Computer Science and Engineering, Sabancı University, Istanbul (2019–2023)
+experience:
+  - Visiting PhD student, MIT CSAIL, hosted by Prof. Srini Devadas (Apr–May 2027)
+  - Security Researcher and Developer, PRODAFT (Aug 2022 – May 2025), building AI-driven threat-intelligence and security-analysis pipelines
+  - Research Assistant, KocLab, with Prof. Çetin Kaya Koç (Mar 2022 – Feb 2023), on reinforcement learning for safe drone navigation
+honors:
+  - Distinguished Paper Award, ACM CCS 2026
+  - First place, Young Talents in Cybersecurity 2025 (France–Netherlands programme, 12 selected), for co-developing the TOSSS benchmark
+  - EuroHPC JU grant of 2,000 node hours (about 8,000 NVIDIA GH200 GPU hours) on JUPITER for safe and certifiable LLM post-training, as sole author of the proposal
+service:
+  - Reviewer, IEEE Transactions on Emerging Topics in Computing

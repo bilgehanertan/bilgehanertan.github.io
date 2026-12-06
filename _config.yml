@@ -232,6 +232,7 @@ filtered_bibtex_keywords:
     slides,
     supp,
     summary,
+    tldr,
     video,
     website,
   ]

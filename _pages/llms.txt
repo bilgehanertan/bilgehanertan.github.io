@@ -10,7 +10,6 @@ permalink: /llms.txt
 {%- assign home = site.pages | where: 'url', '/index.md' | first -%}
 {%- assign bio = home.body | regex_replace: '\{:[^}]*\}', '' | strip -%}
 {%- assign papers = site.pages | where_exp: 'p', 'p.entry' -%}
-{%- assign awarded = papers | where_exp: 'p', 'p.entry.award' -%}
 {%- assign s = site.data.socials -%}
 # {{ name }}
 
@@ -31,12 +30,38 @@ Current news:
 - {{ item }}
 {%- endfor %}
 {%- endif %}
-{%- if awarded.size > 0 %}
+{%- assign bg = site.data.background %}
+{%- if bg %}
 
-Awards:
-{% for paper in awarded %}
-- "{{ paper.entry.title }}": {{ paper.entry.award | strip }}
+### Background
+{%- if bg.education %}
+
+Education:
+{% for item in bg.education %}
+- {{ item }}
 {%- endfor %}
+{%- endif %}
+{%- if bg.experience %}
+
+Experience:
+{% for item in bg.experience %}
+- {{ item }}
+{%- endfor %}
+{%- endif %}
+{%- if bg.honors %}
+
+Honours:
+{% for item in bg.honors %}
+- {{ item }}
+{%- endfor %}
+{%- endif %}
+{%- if bg.service %}
+
+Service:
+{% for item in bg.service %}
+- {{ item }}
+{%- endfor %}
+{%- endif %}
 {%- endif %}
 
 To contact him, email {{ s.email }}. His CV, Google Scholar, GitHub and other profiles are listed under Profiles below.
@@ -54,7 +79,7 @@ All {{ papers.size }} papers, newest first. Each link is a markdown page with th
 {%- for paper in papers %}
   {%- assign entry = paper.entry -%}
   {%- capture badge %}{% include badge_label.liquid entry=entry %}{% endcapture -%}
-  {%- assign note = entry.summary -%}
+  {%- assign note = entry.tldr | default: entry.summary -%}
   {%- if note == nil and entry.abstract -%}
     {%- assign first_sentence = entry.abstract | split: '. ' | first | strip_html | normalize_whitespace -%}
     {%- assign note = first_sentence | truncatewords: 30, '…' -%}
@@ -85,7 +110,7 @@ All {{ papers.size }} papers, newest first. Each link is a markdown page with th
 Open-source projects he builds or contributes to, on GitHub.
 {% for repo in site.data.repositories.github_repos %}
   {%- assign repo_url = 'https://github.com/' | append: repo -%}
-  {%- assign repo_note = '' -%}
+  {%- assign repo_note = site.data.repositories.notes[repo] | default: '' -%}
   {%- for paper in papers -%}
     {%- if paper.entry.code == repo_url %}{% assign repo_note = 'code for the paper "' | append: paper.entry.title | append: '"' %}{% endif -%}
   {%- endfor -%}

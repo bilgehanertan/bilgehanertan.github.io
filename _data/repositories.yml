@@ -13,5 +13,12 @@ github_repos:
   - kiraz-ai/sage-sps-mia
   - bogertaNET/Unveiling-CTAs
 
+# Optional one-line notes for /llms.txt, keyed by "owner/repo".
+# Paper repositories get their note from the paper's `code` field instead.
+notes:
+  huggingface/huggingface_hub: contributor, with merged pull requests adding user API endpoints and CLI repository tag management
+  huggingface/lighteval: contributor, with a merged pull request restoring the BigBench Hard task suite
+  tosunlab/hisar: co-developer of Hisar, an open-source, end-to-end encrypted password manager in Go built for agents and developers
+
 # Max lines of description shown on a card before it is clamped.
 repo_description_lines_max: 2
