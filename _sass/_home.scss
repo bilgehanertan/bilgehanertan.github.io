@@ -46,6 +46,31 @@
   border-color: var(--accent);
 }
 
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  color: var(--ink);
+}
+
+.now li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.now li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
 .portrait {
   grid-area: portrait;
   margin: 0;

@@ -9,6 +9,10 @@ profile:
   image: prof_pic.jpg
   image_circular: false
 
+now:
+  - Visiting MIT CSAIL, Apr–May 2027
+  - Open to 2027 research internships
+
 selected_papers: true
 social: true
 
