@@ -52,6 +52,23 @@ ninja.data = [
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- assign paper_pages = site.pages | where_exp: "p", "p.entry" -%}
+  {%- for p in paper_pages -%}
+    {%- capture badge -%}{% include badge_label.liquid entry=p.entry %}{%- endcapture -%}
+    {%- capture venue -%}{% include paper_venue.liquid entry=p.entry %}{%- endcapture -%}
+    {%- comment -%}ninja-keys renders titles as HTML and highlights matches by character index, so only "<" is escaped.{%- endcomment -%}
+    {%- assign label = badge | append: ' · ' | append: p.entry.title | strip_html | normalize_whitespace | strip | replace: "<", "&lt;" -%}
+    {%- assign authors = p.entry.author_array | map: "last" | join: " " -%}
+    {
+      id: {{ "paper-" | append: p.entry.key | jsonify }},
+      title: {{ label | jsonify }},
+      description: {{ venue | append: " " | append: authors | strip_html | normalize_whitespace | jsonify }},
+      section: "Publications",
+      handler: () => {
+        window.location.href = {{ p.url | relative_url | jsonify }};
+      },
+    },
+  {%- endfor -%}
   {%- if site.posts_in_search -%}
     {%- for post in site.posts -%}
       {
