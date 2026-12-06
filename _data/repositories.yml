@@ -3,6 +3,8 @@
 # (see _pages/repositories.md), so ANY owner/repo across ANY
 # organization works — just list them as "owner/repo".
 github_repos:
+  - bilgehanertan/agentic-cai
+  - tosunlab/hisar
   - huggingface/huggingface_hub
   - huggingface/lighteval
   - bogertaNET/Unveiling-CTAs
