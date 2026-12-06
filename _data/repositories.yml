@@ -11,6 +11,7 @@ github_repos:
   - kiraz-ai/sage-sps-mia
   - bilgehanertan/dpsgd-fundamental-limitations
   - bilgehanertan/paczero-bac
+  - bilgehanertan/bilgehanertan.github.io
 
 # Max lines of description shown on a card before it is clamped.
 repo_description_lines_max: 2
