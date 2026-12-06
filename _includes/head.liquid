@@ -23,6 +23,7 @@
 {% if page.markdown_url %}
   <link rel="alternate" type="text/markdown" href="{{ page.markdown_url | relative_url }}">
 {% endif %}
+<link rel="describedby" href="{{ '/llms.txt' | relative_url }}">
 {% feed_meta %}
 {% if page.entry %}
   {% include scholar_meta.liquid %}
