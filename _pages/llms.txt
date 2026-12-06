@@ -1,0 +1,104 @@
+---
+permalink: /llms.txt
+---
+{%- comment -%}
+  llms.txt per https://llmstxt.org/ (v2.1): H1, summary blockquote, Base URL, detail paragraphs, then H2 file lists.
+  Everything comes from site data, so it follows the bib, the home page, the courses and the profiles.
+{%- endcomment -%}
+{%- capture name %}{% include name.liquid %}{% endcapture -%}
+{%- assign name = name | normalize_whitespace -%}
+{%- assign home = site.pages | where: 'url', '/index.md' | first -%}
+{%- assign bio = home.body | regex_replace: '\{:[^}]*\}', '' | strip -%}
+{%- assign papers = site.pages | where_exp: 'p', 'p.entry' -%}
+{%- assign awarded = papers | where_exp: 'p', 'p.entry.award' -%}
+{%- assign s = site.data.socials -%}
+# {{ name }}
+
+> {{ site.description | strip }}
+
+Base URL: {{ '/' | absolute_url }}
+
+This is the personal academic website of {{ name }}. The links below point to markdown copies of its pages.
+{%- if bio contains 'CWI' %} CWI (Centrum Wiskunde & Informatica) is the Dutch national research institute for mathematics and computer science, in Amsterdam.{% endif %}
+
+His bio, from the home page:
+
+{{ bio }}
+{%- if home.source.now %}
+
+Current news:
+{% for item in home.source.now %}
+- {{ item }}
+{%- endfor %}
+{%- endif %}
+{%- if awarded.size > 0 %}
+
+Awards:
+{% for paper in awarded %}
+- "{{ paper.entry.title }}": {{ paper.entry.award | strip }}
+{%- endfor %}
+{%- endif %}
+
+To contact him, email {{ s.email }}. His CV, Google Scholar, GitHub and other profiles are listed under Profiles below.
+
+## About
+
+- [Home page]({{ home.url | remove_first: '/' }}): bio, current work, contact links and selected papers
+- [CV](cv/index.md): where to find his full CV (PDF)
+
+## Publications
+
+All {{ papers.size }} papers, newest first. Each link is a markdown page with the paper's authors, venue, links, abstract and BibTeX. "Selected" marks the papers he features on his home page.
+
+- [All publications](publications/index.md): every paper with its authors and venue, grouped by year
+{%- for paper in papers %}
+  {%- assign entry = paper.entry -%}
+  {%- capture badge %}{% include badge_label.liquid entry=entry %}{% endcapture -%}
+  {%- assign note = entry.summary -%}
+  {%- if note == nil and entry.abstract -%}
+    {%- assign first_sentence = entry.abstract | split: '. ' | first | strip_html | normalize_whitespace -%}
+    {%- assign note = first_sentence | truncatewords: 30, '…' -%}
+  {%- endif -%}
+  {%- if note -%}
+    {%- assign last_char = note | slice: -1 -%}
+    {%- unless last_char == '.' or last_char == '…' %}{% assign note = note | append: '.' %}{% endunless -%}
+  {%- endif %}
+- [{{ entry.title }}]({{ paper.markdown_url | remove_first: '/' }}): {{ badge | normalize_whitespace | replace: ' · ', ', ' }}.
+  {%- if entry.selected == 'true' %} Selected.{% endif %}
+  {%- if entry.award %} {{ entry.award | strip }}{% endif %}
+  {%- if note %} {{ note }}{% endif %}
+{%- endfor %}
+
+## Teaching
+
+- [Teaching overview](teaching/index.md): all courses, lectures and workshops, newest first
+{%- assign courses = site.teachings | sort: 'year' | reverse %}
+{%- for course in courses %}
+  {%- assign year = course.year | append: '' -%}
+  {%- assign when = course.term -%}
+  {%- unless when contains year %}{% assign when = when | append: ' ' | append: year %}{% endunless %}
+- [{{ course.title }}]({{ course.markdown_url | remove_first: '/' }}): {{ when }}, {{ course.institution }}. {{ course.description }}
+{%- endfor %}
+
+## Code
+
+Open-source projects he builds or contributes to, on GitHub.
+{% for repo in site.data.repositories.github_repos %}
+  {%- assign repo_url = 'https://github.com/' | append: repo -%}
+  {%- assign repo_note = '' -%}
+  {%- for paper in papers -%}
+    {%- if paper.entry.code == repo_url %}{% assign repo_note = 'code for the paper "' | append: paper.entry.title | append: '"' %}{% endif -%}
+  {%- endfor -%}
+  {%- assign site_host = site.url | split: '//' | last -%}
+  {%- assign repo_name = repo | split: '/' | last -%}
+  {%- if repo_name == site_host %}{% assign repo_note = 'source code of this website' %}{% endif %}
+- [{{ repo }}]({{ repo_url }}){% if repo_note != '' %}: {{ repo_note }}{% endif %}
+{%- endfor %}
+
+## Profiles
+{% include markdown/profiles.liquid %}
+
+## Optional
+
+- [Repositories page](repositories/): HTML page listing the repositories above with live GitHub stars
+- [Sitemap](sitemap.xml): every HTML page on this site

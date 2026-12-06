@@ -110,6 +110,11 @@ ol.bibliography {
   margin-top: 0.8rem;
 }
 
+.btn-quiet {
+  color: var(--muted);
+  border-color: transparent;
+}
+
 .drawer {
   margin: 1rem 0 0;
   padding: 0.85rem 1.1rem;
@@ -292,6 +297,72 @@ ol.bibliography {
   color: var(--muted);
 }
 
+/* Paper page: header and body in the reading column, first page and citations in the margin. */
+.paper-page {
+  display: grid;
+  grid-template-columns: minmax(0, var(--col)) var(--margin);
+  grid-template-areas:
+    "crumb ."
+    "head side"
+    "body side";
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--gap);
+}
+
+.paper-page .crumb {
+  grid-area: crumb;
+}
+
+.paper-head {
+  grid-area: head;
+  margin-top: 1.25rem;
+}
+
+.paper-head h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.paper-head .authors {
+  margin-top: 0.75rem;
+}
+
+.paper-page-side {
+  grid-area: side;
+  padding-top: 1.25rem;
+  color: var(--muted);
+}
+
+.paper-page-side .thumb {
+  margin-bottom: 0.6rem;
+}
+
+.paper-page-side .thumb img {
+  width: 168px;
+}
+
+.paper-page-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.paper-page-body h2 {
+  margin: 2.5rem 0 1rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 26px;
+}
+
+/* Room above the text for the Copy button, which would cover the first line on narrow screens. */
+.paper-page-body .drawer-bib {
+  margin: 0;
+  padding-top: 2.75rem;
+}
+
 @media (max-width: 1060px) {
   .paper {
     grid-template-columns: minmax(0, 1fr) 64px;
@@ -307,6 +378,24 @@ ol.bibliography {
   }
 
   .paper-side .cites {
+    font-size: 10.5px;
+  }
+
+  .paper-page {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    grid-template-areas:
+      "crumb crumb"
+      "head side"
+      "body body";
+    grid-template-rows: auto;
+    column-gap: 1.25rem;
+  }
+
+  .paper-page-side .thumb img {
+    width: 64px;
+  }
+
+  .paper-page-side .cites {
     font-size: 10.5px;
   }
 }
@@ -338,5 +427,18 @@ ol.bibliography {
 
   .page-head h1 {
     font-size: 32px;
+  }
+
+  .paper-page {
+    grid-template-columns: minmax(0, 1fr) 52px;
+    column-gap: 1rem;
+  }
+
+  .paper-head h1 {
+    font-size: 26px;
+  }
+
+  .paper-page-side .thumb img {
+    width: 52px;
   }
 }

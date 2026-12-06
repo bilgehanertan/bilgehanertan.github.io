@@ -75,7 +75,8 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages", "_scripts"]
+# .nojekyll stops GitHub Pages from running Jekyll again on the built site, which would turn the .md copies into HTML.
+include: ["_pages", "_scripts", ".nojekyll"]
 exclude:
   - AGENTS.md
   - ANALYTICS.md
@@ -125,6 +126,29 @@ defaults:
     values:
       sitemap: false
 
+  # Raw markdown copies of pages for agents (llmstxt.org), written by _plugins/markdown-twins.rb
+  # with the named layout from _layouts/markdown/. Paper pages set theirs in _plugins/paper-pages.rb.
+  - scope:
+      path: "_pages/about.md"
+    values:
+      markdown_twin: markdown/home
+  - scope:
+      path: "_pages/publications.md"
+    values:
+      markdown_twin: markdown/publications
+  - scope:
+      path: "_pages/teaching.md"
+    values:
+      markdown_twin: markdown/teaching
+  - scope:
+      path: "_pages/cv.md"
+    values:
+      markdown_twin: markdown/cv
+  - scope:
+      type: teachings
+    values:
+      markdown_twin: markdown/course
+
 sass:
   style: compressed
 
@@ -134,7 +158,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", "llms.txt", "*.md", "assets/js/search/*.js"]
 
 # -----------------------------------------------------------------------------
 # Terser
@@ -170,6 +194,10 @@ scholar:
   group_by: year
   group_order: descending
 
+  # One page per paper at /publications/<key>/, built by _plugins/paper-pages.rb.
+  details_dir: publications
+  details_permalink: /:details_dir/:key/
+
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
@@ -203,6 +231,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    summary,
     video,
     website,
   ]

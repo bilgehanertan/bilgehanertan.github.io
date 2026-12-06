@@ -1,0 +1,56 @@
+{% comment %}
+  Highwire Press tags for Google Scholar, per https://scholar.google.com/intl/en/scholar/inclusion.html.
+{% endcomment %}
+{%- assign entry = page.entry -%}
+<meta name="citation_title" content="{{ entry.title | strip_html | escape }}">
+{% for author in entry.author_array %}
+  {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+  {%- if author.von %}{% assign last_name = author.von | append: ' ' | append: last_name %}{% endif -%}
+  <meta name="citation_author" content="{{ last_name | escape }}, {{ author.first | escape }}">
+{% endfor %}
+<meta name="citation_publication_date" content="{{ entry.year }}">
+{% case entry.type %}
+  {% when 'article' %}
+    {% if entry.journal %}
+      <meta name="citation_journal_title" content="{{ entry.journal | strip_html | escape }}">
+    {% endif %}
+  {% when 'inproceedings', 'incollection' %}
+    {% if entry.booktitle %}
+      <meta name="citation_conference_title" content="{{ entry.booktitle | strip_html | escape }}">
+    {% endif %}
+  {% when 'phdthesis', 'mastersthesis', 'thesis' %}
+    {% if entry.school %}
+      <meta name="citation_dissertation_institution" content="{{ entry.school | strip_html | escape }}">
+    {% endif %}
+{% endcase %}
+{% if entry.volume %}
+  <meta name="citation_volume" content="{{ entry.volume | escape }}">
+{% endif %}
+{% if entry.number %}
+  <meta name="citation_issue" content="{{ entry.number | escape }}">
+{% endif %}
+{% if entry.pages %}
+  {% assign page_range = entry.pages | replace: '–', '-' | split: '-' %}
+  <meta name="citation_firstpage" content="{{ page_range.first | strip }}">
+  {% if page_range.size > 1 %}
+    <meta name="citation_lastpage" content="{{ page_range.last | strip }}">
+  {% endif %}
+{% endif %}
+{% if entry.publisher %}
+  <meta name="citation_publisher" content="{{ entry.publisher | strip_html | escape }}">
+{% endif %}
+{% if entry.isbn %}
+  <meta name="citation_isbn" content="{{ entry.isbn | escape }}">
+{% endif %}
+{% if entry.doi %}
+  <meta name="citation_doi" content="{{ entry.doi | escape }}">
+{% endif %}
+{% if entry.pdf %}
+  {% if entry.pdf contains '://' %}
+    {% assign pdf_url = entry.pdf %}
+  {% else %}
+    {% assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | absolute_url %}
+  {% endif %}
+  <meta name="citation_pdf_url" content="{{ pdf_url | escape }}">
+{% endif %}
+<meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}">

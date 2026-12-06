@@ -1,0 +1,11 @@
+{%- assign author_count = include.entry.author_array | size -%}
+{%- for author in include.entry.author_array -%}
+  {%- unless forloop.first -%}
+    {%- if forloop.last -%}
+      {%- if author_count > 2 %}, and {% else %} and {% endif -%}
+    {%- else -%}
+      ,{{ ' ' }}
+    {%- endif -%}
+  {%- endunless -%}
+  {{- author.first }} {{ author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -}}
+{%- endfor -%}

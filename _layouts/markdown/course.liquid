@@ -1,0 +1,21 @@
+{%- assign course = page.source -%}
+# {{ course.title }}
+
+{% if course.description %}{{ course.description }}
+
+{% endif -%}
+{%- if course.year %}- Year: {{ course.year }}
+{% endif -%}
+{%- if course.term %}- Term: {{ course.term }}
+{% endif -%}
+{%- if course.institution %}- Institution: {{ course.institution }}
+{% endif -%}
+{%- if course.location %}- Location: {{ course.location }}
+{% endif -%}
+{%- if course.instructor %}- Instructor: {{ course.instructor }}
+{% endif -%}
+{%- if course.course_url %}- Course website: {{ course.course_url }}
+{% endif -%}
+- Web page: {{ page.html_url | absolute_url }}
+
+{{ page.body | strip }}
