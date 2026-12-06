@@ -1,0 +1,104 @@
+# Murat Bilgehan Ertan
+
+> Murat Bilgehan Ertan, PhD student in AI safety and security at CWI Amsterdam, working on the safety of LLM post-training, multi-agent systems, and privacy in machine learning.
+
+Base URL: https://bilgehanertan.github.io/
+
+This is the personal academic website of Murat Bilgehan Ertan. The links below point to markdown copies of its pages. CWI (Centrum Wiskunde & Informatica) is the Dutch national research institute for mathematics and computer science, in Amsterdam.
+
+His bio, from the home page:
+
+I am Bilgehan, second-year PhD student in AI safety and security at [CWI](https://www.cwi.nl/en/groups/computer-security/) Amsterdam, advised by Prof. [Marten van Dijk](https://www.cwi.nl/en/people/marten-van-dijk). I work towards safe, secure, and private AI that remains practically useful, with guarantees that hold both in theory and in practice.
+
+My current work focuses on the safety of LLM post-training and agentic systems. Together with Prof. [Srini Devadas](https://people.csail.mit.edu/devadas/) (MIT), I work on certified defenses against data poisoning in post-training and on [robust communication and collaboration in multi-agent systems](https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity). I also study privacy in machine learning, from the [fundamental limits of DP-SGD](https://doi.org/10.1145/3830454.3832629) (ACM CCS 2026) to [PAC-private fine-tuning of LLMs](https://arxiv.org/abs/2605.06505) (NeurIPS 2026).
+
+Current news:
+
+- Visiting MIT CSAIL, Apr–May 2027
+- Open to 2027 research internships
+
+### Background
+
+Education:
+
+- PhD in AI safety and security, CWI and Vrije Universiteit Amsterdam (May 2025 – Apr 2029, expected), advised by Prof. Marten van Dijk
+- MSc in Computer Security, Vrije Universiteit Amsterdam (2023–2025), cum laude, GPA 9.1/10 and thesis grade 10/10, completed in 1.5 years
+- BSc in Computer Science and Engineering, Sabancı University, Istanbul (2019–2023)
+
+Experience:
+
+- Visiting PhD student, MIT CSAIL, hosted by Prof. Srini Devadas (Apr–May 2027)
+- Security Researcher and Developer, PRODAFT (Aug 2022 – May 2025), building AI-driven threat-intelligence and security-analysis pipelines
+- Research Assistant, KocLab, with Prof. Çetin Kaya Koç (Mar 2022 – Feb 2023), on reinforcement learning for safe drone navigation
+
+Honours:
+
+- Distinguished Paper Award, ACM CCS 2026
+- First place, Young Talents in Cybersecurity 2025 (France–Netherlands programme, 12 selected), for co-developing the TOSSS benchmark
+- EuroHPC JU grant of 2,000 node hours (about 8,000 NVIDIA GH200 GPU hours) on JUPITER for safe and certifiable LLM post-training, as sole author of the proposal
+
+Service:
+
+- Reviewer, IEEE Transactions on Emerging Topics in Computing
+
+To contact him, email bilgehan@cwi.nl. His CV, Google Scholar, GitHub and other profiles are listed under Profiles below.
+
+## About
+
+- [Home page](index.md): bio, current work, contact links and selected papers
+- [CV](cv/index.md): where to find his full CV (PDF)
+
+## Publications
+
+All 11 papers, newest first. Each link is a markdown page with the paper's authors, venue, links, abstract and BibTeX. "Selected" marks the papers he features on his home page.
+
+- [All publications](publications/index.md): every paper with its authors and venue, grouped by year
+- [Fundamental Limitations of Favorable Privacy-Utility Guarantees for DP-SGD](publications/ertan2026fundamental/index.md): ACM CCS 2026. Selected. Distinguished Paper Award at ACM CCS 2026. Proves that single-epoch shuffled DP-SGD (and, up to constants, Poisson-subsampled DP-SGD) cannot give both strong worst-case privacy and high utility: with M updates, any noise multiplier below 1/sqrt(2 ln M) leaves a large privacy separation, and experiments show that noise at this floor significantly degrades accuracy in realistic training settings.
+- [PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization](publications/ertan2026paczero/index.md): NeurIPS’26. Selected. Introduces PACZero, zeroth-order fine-tuning of LLMs under PAC Privacy that releases one sign bit per step; its zero-mutual-information variant PACZero-BAC₀ bounds the success of any membership inference attack at 50% (balanced prior) while staying within 2 points of non-private zeroth-order fine-tuning in all sixteen settings, on models from 1.3B to 8B parameters.
+- [Certified Agentic Integrity: Bounding How Far Misbehaving Agents Can Steer an LLM Team](publications/ertan2026cai/index.md): Preprint, 2026. Selected. Defines certified agentic integrity (CAI), a guarantee on how far k misbehaving agents can steer a team of LLM agents, proves that no such certificate exists when one agent’s messages always reach another directly, and gives the CAI billboard protocol; on MultiAgentDojo, one misbehaving agent cuts an undefended team’s task completion from at least 0.673 to at most 0.062, while under the CAI billboard it changes completion by at most 0.007.
+- [Beyond Stop Signs: Why Evasion Attacks Matter Even More](publications/mahmood2026beyond/index.md): IEEE S&P Magazine, 2026. Selected. IEEE Security & Privacy magazine article arguing that evasion attacks on machine learning models matter more than their canonical, largely academic demonstrations such as stop-sign examples suggest, and should not be dismissed as a curiosity with little operational consequence.
+- [Closed-Form Noise Calibration Against Membership Inference for Random-Allocation DP-SGD](publications/ertan2026closedform/index.md): Preprint, 2026. Selected. Gives a one-line closed-form bound on the accuracy of any membership inference attack against DP-SGD with random allocation, so the noise multiplier can be computed in about a microsecond; where the previous closed-form bound applies, it needs at most about half its noise.
+- [Trade-off Functions for DP-SGD with Subsampling based on Random Allocation: Tight Upper and Lower Bounds](publications/vandijk2026tradeoff/index.md): Preprint, 2026. Derives closed-form f-DP trade-off bounds for DP-SGD with random-allocation subsampling that are tight up to constant factors in one epoch; for example, with noise multiplier 1, about 1.14 million rounds keep the trade-off curve within delta = 1/100 of random guessing, and about 11.4 million training samples keep the per-round noise small.
+- [On the Evidentiary Limits of Membership Inference for Copyright Auditing](publications/ertan2026evidentiary/index.md): Preprint, 2026. Shows that membership inference attacks are not reliable stand-alone evidence in LLM copyright disputes: fine-tuning on paraphrases from SAGE, a sparse-autoencoder-guided method that keeps meaning and downstream utility, substantially degrades state-of-the-art attacks, though some signal remains under full fine-tuning.
+- [TOSSS: a CVE-based Software Security Benchmark for Large Language Models](publications/damie2026tosss/index.md): ACM IWSPA, 2026. Introduces TOSSS, a benchmark built from real CVEs that tests whether LLMs choose the secure rather than the vulnerable version of a code snippet.
+- [Beyond Anonymization: Object Scrubbing for Privacy-Preserving 2D and 3D Vision Tasks](publications/ertan2025beyond/index.md): Preprint, 2025. Introduces ROAR, which removes sensitive objects from images with instance segmentation and generative inpainting, keeping 87.5% of baseline detection AP on COCO versus 74.2% when images containing sensitive objects are dropped; the paper builds on his MSc thesis at Vrije Universiteit Amsterdam.
+- [A Biologically Inspired Filter Significance Assessment Method for Model Explanation](publications/boge2025biologically/index.md): xAI 2025. Restricts CAM explanations (Grad-CAM, Grad-CAM++, EigenCAM, LayerCAM) to the convolutional filters with the strongest SSVEP-style frequency-tagged responses, giving more concentrated heatmaps on ImageNet with VGG-16, ResNet-50 and ResNeXt-50 while keeping localization accuracy comparable.
+- [Unveiling Cyber Threat Actors: A Hybrid Deep Learning Approach for Behavior-based Attribution](publications/boge2024unveiling/index.md): ACM DTRAP, 2025. Attributes cyber threat actors from the commands they execute with a hybrid transformer and CNN model that outperforms fine-tuned BERT, RoBERTa, SecureBERT and DarkBERT, reaching a test F1-score of 95.11% on the 4 actors with the most data and 88.95% across all 34 actors.
+
+## Teaching
+
+- [Teaching overview](teaching/index.md): all courses, lectures and workshops, newest first
+- [Guest Lecture - Data Protection Technologies Course @ University of Amsterdam](teachings/data-protection-uva.md): Spring 2026, University of Amsterdam. Master's-level course at University of Amsterdam
+- [Workshop Instructor - AI Agents in Practice, NWO-I Edition](teachings/ai-agents-nwoi.md): 7 Dec 2026, NWO-I institutes, hosted at CWI Amsterdam. One-day workshop on AI agents for 70+ researchers and students across the NWO-I institutes (the ten national research institutes of the Dutch Research Council)
+- [Workshop Instructor - AI Agents in Practice @ CWI Amsterdam](teachings/ai-agents-cwi.md): Nov 2026 – Jan 2027, CWI Amsterdam. Workshop series on using AI agents in research and technical work, for 50+ researchers, students and professors at CWI
+- [Teaching Assistant - Secure Programming](teachings/secure-programming-vu.md): P3 2025, Vrije Universiteit Amsterdam. Undergraduate course at VU Amsterdam
+- [Cybersecurity Workshops - SUCyber](teachings/sucyber-workshops.md): Fall 2021, Sabanci University. Hands-on cybersecurity workshops at Sabanci University
+
+## Code
+
+Open-source projects he builds or contributes to, on GitHub.
+
+- [huggingface/huggingface_hub](https://github.com/huggingface/huggingface_hub): contributor, with merged pull requests adding user API endpoints and CLI repository tag management
+- [huggingface/lighteval](https://github.com/huggingface/lighteval): contributor, with a merged pull request restoring the BigBench Hard task suite
+- [bilgehanertan/bilgehanertan.github.io](https://github.com/bilgehanertan/bilgehanertan.github.io): source code of this website
+- [bilgehanertan/agentic-cai](https://github.com/bilgehanertan/agentic-cai): code for the paper "Certified Agentic Integrity: Bounding How Far Misbehaving Agents Can Steer an LLM Team"
+- [tosunlab/hisar](https://github.com/tosunlab/hisar): co-developer of Hisar, an open-source, end-to-end encrypted password manager in Go built for agents and developers
+- [bilgehanertan/paczero-bac](https://github.com/bilgehanertan/paczero-bac): code for the paper "PACZero: PAC-Private Fine-Tuning of Language Models via Sign Quantization"
+- [bilgehanertan/dpsgd-fundamental-limitations](https://github.com/bilgehanertan/dpsgd-fundamental-limitations): code for the paper "Fundamental Limitations of Favorable Privacy-Utility Guarantees for DP-SGD"
+- [kiraz-ai/sage-sps-mia](https://github.com/kiraz-ai/sage-sps-mia): code for the paper "On the Evidentiary Limits of Membership Inference for Copyright Auditing"
+- [bogertaNET/Unveiling-CTAs](https://github.com/bogertaNET/Unveiling-CTAs): code for the paper "Unveiling Cyber Threat Actors: A Hybrid Deep Learning Approach for Behavior-based Attribution"
+
+## Profiles
+
+- [Email bilgehan@cwi.nl](mailto:bilgehan@cwi.nl): the best way to reach him
+- [CV (PDF)](https://bilgehanertan.github.io/assets/pdf/cv.pdf): full curriculum vitae
+- [Google Scholar](https://scholar.google.com/citations?user=ttpkyXEAAAAJ): publications and citation counts
+- [ORCID](https://orcid.org/0009-0005-2651-7301): researcher identifier 0009-0005-2651-7301
+- [GitHub](https://github.com/bilgehanertan): code
+- [LinkedIn](https://www.linkedin.com/in/mbilgehanertan)
+- [X](https://x.com/mbilgehanertan)
+
+## Optional
+
+- [Repositories page](repositories/): HTML page listing the repositories above with live GitHub stars
+- [Sitemap](sitemap.xml): every HTML page on this site
