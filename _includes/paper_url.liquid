@@ -2,10 +2,8 @@
   https://doi.org/{{ include.entry.doi }}
 {%- elsif include.entry.arxiv -%}
   https://arxiv.org/abs/{{ include.entry.arxiv }}
-{%- elsif include.entry.pdf contains '://' -%}
-  {{ include.entry.pdf }}
 {%- elsif include.entry.pdf -%}
-  {{ include.entry.pdf | prepend: '/assets/pdf/' | relative_url }}
+  {% include file_url.liquid target=include.entry.pdf kind='pdf' %}
 {%- elsif include.entry.html -%}
   {{ include.entry.html }}
 {%- elsif include.entry.website -%}

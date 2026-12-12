@@ -10,15 +10,9 @@
 {%- endif %}
 {% assign file_kinds = 'pdf,html,supp,poster,slides' | split: ',' %}
 {% for kind in file_kinds %}
-  {% assign target = entry[kind] %}
-  {% if target %}
-    {% unless target contains '://' %}
-      {% if kind == 'html' %}
-        {% assign target = target | prepend: '/assets/html/' | relative_url %}
-      {% else %}
-        {% assign target = target | prepend: '/assets/pdf/' | relative_url %}
-      {% endif %}
-    {% endunless %}
+  {% assign file = entry[kind] %}
+  {% if file %}
+    {% capture target %}{% include file_url.liquid target=file kind=kind %}{% endcapture %}
     <a class="btn" href="{{ target }}">
       {%- case kind -%}
         {%- when 'pdf' -%}

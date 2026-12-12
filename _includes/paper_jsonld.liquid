@@ -1,0 +1,63 @@
+{%- comment -%}
+  schema.org ScholarlyArticle for a paper page. The site owner's author entry carries his profile links (owner_same_as).
+{%- endcomment -%}
+{%- assign entry = include.entry -%}
+{%- assign same_as = '' | split: ',' -%}
+{%- if entry.doi %}
+  {% capture u %}https://doi.org/{{ entry.doi }}{% endcapture -%}
+  {%- assign same_as = same_as | push: u -%}
+{%- endif -%}
+{%- if entry.arxiv %}
+  {% capture u %}https://arxiv.org/abs/{{ entry.arxiv }}{% endcapture -%}
+  {%- assign same_as = same_as | push: u -%}
+{%- endif -%}
+{%- if entry.url %}{% assign same_as = same_as | push: entry.url %}{% endif -%}
+{%- if entry.journal -%}
+  {%- assign venue = entry.journal -%}
+  {%- assign venue_type = 'Periodical' -%}
+{%- else -%}
+  {%- assign venue = entry.booktitle -%}
+  {%- assign venue_type = 'Book' -%}
+{%- endif -%}
+{%- if entry.zenodo %}
+  {% capture u %}https://doi.org/{{ entry.zenodo }}{% endcapture -%}
+  {%- assign same_as = same_as | push: u -%}
+{%- endif -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": {{ page.url | absolute_url | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "headline": {{ entry.title | strip_html | jsonify }},
+    "name": {{ entry.title | strip_html | jsonify }},
+    "author": [
+      {%- for author in entry.author_array -%}
+        {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- if author.von %}{% assign last_name = author.von | append: ' ' | append: last_name %}{% endif -%}
+        {%- capture full_name %}{{ author.first }} {{ last_name }}{% endcapture %}
+        { "@type": "Person", "name": {{ full_name | strip | jsonify }}
+        {%- if site.scholar.last_name contains last_name and site.scholar.first_name contains author.first -%}
+          , "url": {{ '/' | absolute_url | jsonify }}, "sameAs": {{ include.owner_same_as | compact | jsonify }}
+        {%- endif %} }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ],
+    "datePublished": {{ entry.year | jsonify }}
+    {%- if entry.abstract %},
+    "abstract": {{ entry.abstract | strip_html | normalize_whitespace | jsonify }}{% endif %}
+    {%- if entry.keywords %},
+    "keywords": {{ entry.keywords | jsonify }}{% endif %}
+    {%- if venue %},
+    "isPartOf": { "@type": {{ venue_type | jsonify }}, "name": {{ venue | strip_html | jsonify }} }{% endif %}
+    {%- if entry.publisher %},
+    "publisher": { "@type": "Organization", "name": {{ entry.publisher | strip_html | jsonify }} }{% endif %}
+    {%- if entry.doi %},
+    "identifier": {{ entry.doi | prepend: 'https://doi.org/' | jsonify }}{% endif %}
+    {%- if same_as.size > 0 %},
+    "sameAs": {{ same_as | jsonify }}{% endif %}
+    {%- if entry.code %},
+    "isBasedOn": {{ entry.code | jsonify }}{% endif %}
+    {%- if entry.pdf %},
+    "encoding": { "@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": {% capture pdf_url %}{% include file_url.liquid target=entry.pdf kind='pdf' absolute=true %}{% endcapture %}{{ pdf_url | jsonify }} }{% endif %}
+  }
+</script>

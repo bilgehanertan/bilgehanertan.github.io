@@ -46,11 +46,7 @@
   <meta name="citation_doi" content="{{ entry.doi | escape }}">
 {% endif %}
 {% if entry.pdf %}
-  {% if entry.pdf contains '://' %}
-    {% assign pdf_url = entry.pdf %}
-  {% else %}
-    {% assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | absolute_url %}
-  {% endif %}
+  {% capture pdf_url %}{% include file_url.liquid target=entry.pdf kind='pdf' absolute=true %}{% endcapture %}
   <meta name="citation_pdf_url" content="{{ pdf_url | escape }}">
 {% endif %}
 <meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}">

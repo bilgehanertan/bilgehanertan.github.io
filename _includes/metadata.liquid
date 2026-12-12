@@ -229,23 +229,27 @@
     {% endcase %}
   {% endfor %}
 
-  {% if page.title and page.url != '/' %}{% assign ld_headline = page.title %}{% else %}{% assign ld_headline = title %}{% endif %}
-  <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "url": {{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' | jsonify }},
-        "name": {{ author_name | strip | jsonify }},
-        "headline": {{ ld_headline | strip | jsonify }},
-        "description": {{ description | strip | jsonify }},
-        "author": {
-            "@type": "Person",
-            "name": {{ author_name | strip | jsonify }},
-            "jobTitle": "PhD Student in AI Safety & Security",
-            "affiliation": { "@type": "Organization", "name": "Centrum Wiskunde & Informatica (CWI)", "url": "https://www.cwi.nl/" },
-            {% if site.og_image %}"image": {{ site.og_image | jsonify }},{% endif %}
-            "sameAs": {{ sameaslinks | compact | jsonify }}
-        }
-    }
-  </script>
+  {% if page.entry %}
+    {% include paper_jsonld.liquid entry=page.entry owner_same_as=sameaslinks %}
+  {% else %}
+    {% if page.title and page.url != '/' %}{% assign ld_headline = page.title %}{% else %}{% assign ld_headline = title %}{% endif %}
+    <script type="application/ld+json">
+      {
+          "@context": "https://schema.org",
+          "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
+          "url": {{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' | jsonify }},
+          "name": {{ author_name | strip | jsonify }},
+          "headline": {{ ld_headline | strip | jsonify }},
+          "description": {{ description | strip | jsonify }},
+          "author": {
+              "@type": "Person",
+              "name": {{ author_name | strip | jsonify }},
+              "jobTitle": "PhD Student in AI Safety & Security",
+              "affiliation": { "@type": "Organization", "name": "Centrum Wiskunde & Informatica (CWI)", "url": "https://www.cwi.nl/" },
+              {% if site.og_image %}"image": {{ site.og_image | jsonify }},{% endif %}
+              "sameAs": {{ sameaslinks | compact | jsonify }}
+          }
+      }
+    </script>
+  {% endif %}
 {% endif %}

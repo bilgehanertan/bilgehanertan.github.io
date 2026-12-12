@@ -1,0 +1,23 @@
+{%- comment -%}
+  URL of a paper file field (pdf, html, supp, poster, slides).
+  Full URLs stay as given; site-root paths such as /publications/<key>/paper.pdf stay where they are,
+  so a PDF can sit next to its paper page as Google Scholar asks; bare file names live under /assets/pdf/ or /assets/html/.
+  Pass absolute=true for an absolute URL.
+{%- endcomment -%}
+{%- assign target = include.target -%}
+{%- unless target contains '://' -%}
+  {%- assign first_char = target | slice: 0 -%}
+  {%- if first_char != '/' -%}
+    {%- if include.kind == 'html' -%}
+      {%- assign target = target | prepend: '/assets/html/' -%}
+    {%- else -%}
+      {%- assign target = target | prepend: '/assets/pdf/' -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if include.absolute -%}
+    {%- assign target = target | absolute_url -%}
+  {%- else -%}
+    {%- assign target = target | relative_url -%}
+  {%- endif -%}
+{%- endunless -%}
+{{- target -}}

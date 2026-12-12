@@ -224,6 +224,7 @@ filtered_bibtex_keywords:
     hal,
     html,
     inspirehep_id,
+    keywords,
     pdf,
     pmid,
     poster,
@@ -235,6 +236,7 @@ filtered_bibtex_keywords:
     tldr,
     video,
     website,
+    zenodo,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
