@@ -5,7 +5,7 @@
 - Venue badge: Preprint
 - Year: 2026
 - DOI: [10.83249/ssmt-ay78](https://doi.org/10.83249/ssmt-ay78)
-- PDF: https://www.alphaxiv.org/pdf/2612.certified-agentic-integrity
+- PDF: https://bilgehanertan.github.io/publications/ertan2026cai/certified-agentic-integrity.pdf
 - Code: https://github.com/bilgehanertan/agentic-cai
 - Web page: https://bilgehanertan.github.io/publications/ertan2026cai/
 
